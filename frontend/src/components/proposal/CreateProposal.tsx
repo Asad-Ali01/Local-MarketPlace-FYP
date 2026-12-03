@@ -27,6 +27,7 @@ import { getServerValidationErrors } from '@/utils/getServerValidatorErrors';
 import RichTextEditor from '../shared/RickTextEditor';
 import { useNavigate } from 'react-router';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
+import { useGetGigNameByProviderIdQuery } from '@/features/gig/gigApi';
 
 interface SubmitProposalFormProps {
   jobId: string;
@@ -34,9 +35,9 @@ interface SubmitProposalFormProps {
 
 const SubmitProposalForm = ({ jobId }: SubmitProposalFormProps) => {
   const { handleSubmit, isLoading, error } = useSubmitProposal();
-
+  const { data } = useGetGigNameByProviderIdQuery();
   const [success, setSuccess] = useState(false);
-
+  const gigs = data?.data;
   const {
     register,
     handleSubmit: handleFormSubmit,
@@ -52,9 +53,12 @@ const SubmitProposalForm = ({ jobId }: SubmitProposalFormProps) => {
       coverLetter: '',
       budgetType: 'fixed',
       proposedBudget: undefined,
-      estimatedDuration: '',
+      estimatedDuration: {},
+      gigId: '',
     },
   });
+  console.log('GIGS: ', watch('gigId'));
+
   const navigate = useNavigate();
   const serverError = getServerValidationErrors(error);
 
@@ -84,7 +88,7 @@ const SubmitProposalForm = ({ jobId }: SubmitProposalFormProps) => {
 
   const onSubmit = async (values: CreateProposalInput) => {
     setSuccess(false);
-
+    console.log('Value: ', values);
     try {
       await handleSubmit(jobId, values);
       setSuccess(true);
@@ -161,6 +165,38 @@ const SubmitProposalForm = ({ jobId }: SubmitProposalFormProps) => {
 
       <CardContent className="px-6 py-7 sm:px-8 sm:py-8">
         <form onSubmit={handleFormSubmit(onSubmit)} className="space-y-8">
+          {/* Associated Gig (Optional) */}
+          <section className="space-y-3">
+            <div className="space-y-1">
+              <h3 className="font-semibold tracking-tight">Associate a Gig (Optional)</h3>
+
+              <p className="text-sm text-muted-foreground">
+                Select a relevant gig to showcase your services to the client.
+              </p>
+            </div>
+
+            <Controller
+              name="gigId"
+              control={control}
+              render={({ field }) => (
+                <Select value={field.value || 'none'} onValueChange={field.onChange}>
+                  <SelectTrigger className="h-11 rounded-xl">
+                    <SelectValue placeholder="Select a gig (optional)" />
+                  </SelectTrigger>
+
+                  <SelectContent>
+                    <SelectItem value="none">No gig selected</SelectItem>
+
+                    {gigs?.map((gig) => (
+                      <SelectItem key={gig._id} value={gig._id}>
+                        {gig.title}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              )}
+            />
+          </section>
           {/* Cover letter */}
           <section className="space-y-4">
             <div className="space-y-1">
@@ -254,7 +290,7 @@ const SubmitProposalForm = ({ jobId }: SubmitProposalFormProps) => {
                   Proposed budget <span className="text-destructive">*</span>
                 </Label>
 
-                <div >
+                <div>
                   <div className="flex items-center">
                     <span className=" px-3 py-3 text-sm font-medium text-muted-foreground">
                       PKR
@@ -289,30 +325,64 @@ const SubmitProposalForm = ({ jobId }: SubmitProposalFormProps) => {
 
               {/* Duration */}
               <div className="space-y-2">
-                <Label htmlFor="estimatedDuration">
+                <Label>
                   Estimated duration <span className="text-destructive">*</span>
                 </Label>
 
-                <div className="relative">
-                  <Clock3
-                    size={17}
-                    className="absolute left-3 top-1/2 z-10 -translate-y-1/2 text-muted-foreground"
-                  />
+                <div className="grid grid-cols-2 gap-3">
+                  {/* Duration Value */}
+                  <div className="space-y-2">
+                    <InputNumber
+                      min={1}
+                      max={100}
+                      precision={0}
+                      controls={false}
+                      placeholder="e.g. 2"
+                      value={watch('estimatedDuration.value')}
+                      onChange={(value) =>
+                        setValue('estimatedDuration.value', value === null ? 0 : Number(value), {
+                          shouldValidate: true,
+                          shouldDirty: true,
+                        })
+                      }
+                      className="w-full [&_.ant-input-number-input]:h-11 [&_.ant-input-number-input]:px-3"
+                      style={{ width: '100%' }}
+                    />
+                  </div>
 
-                  <Input
-                    id="estimatedDuration"
-                    type="text"
-                    placeholder="e.g. 2 weeks"
-                    className="h-11 rounded-xl pl-10"
-                    {...register('estimatedDuration')}
+                  {/* Duration Unit */}
+                  <Controller
+                    name="estimatedDuration.unit"
+                    control={control}
+                    render={({ field }) => (
+                      <Select value={field.value} onValueChange={field.onChange}>
+                        <SelectTrigger className="h-11 rounded-xl">
+                          <SelectValue placeholder="Select unit" />
+                        </SelectTrigger>
+
+                        <SelectContent>
+                          <SelectItem value="days">Days</SelectItem>
+                          <SelectItem value="weeks">Weeks</SelectItem>
+                          <SelectItem value="months">Months</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    )}
                   />
                 </div>
 
-                {errors.estimatedDuration ? (
-                  <p className="text-xs text-destructive">{errors.estimatedDuration.message}</p>
-                ) : (
-                  <p className="text-xs text-muted-foreground">How long will the project take?</p>
+                {errors.estimatedDuration?.value && (
+                  <p className="text-xs text-destructive">
+                    {errors.estimatedDuration.value.message}
+                  </p>
                 )}
+
+                {errors.estimatedDuration?.unit && (
+                  <p className="text-xs text-destructive">
+                    {errors.estimatedDuration.unit.message}
+                  </p>
+                )}
+
+                <p className="text-xs text-muted-foreground">How long will the project take?</p>
               </div>
             </div>
           </section>

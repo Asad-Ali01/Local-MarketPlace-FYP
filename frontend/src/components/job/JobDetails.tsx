@@ -14,8 +14,8 @@ import {
   Layers3,
 } from "lucide-react";
 
-import type { IPopulatedJob } from "@/types/proposal.types";
 import type { IJob } from "@/types/job.types";
+import RichTextDisplay from "../shared/RickTextDisplay";
 
 const { Title, Text, Paragraph } = Typography;
 
@@ -74,7 +74,7 @@ const JobDetails = ({ job }: JobDetailsProps) => {
         <Divider />
 
         <Space
-          direction="vertical"
+          orientation="vertical"
           size={12}
           className="w-full"
         >
@@ -129,11 +129,12 @@ const JobDetails = ({ job }: JobDetailsProps) => {
           Project Description
         </Title>
 
-        <Paragraph
+        {/* <Paragraph
           className="!mb-0 break-words whitespace-pre-wrap leading-7"
         >
           {job.description || "No description provided."}
-        </Paragraph>
+        </Paragraph> */}
+        <RichTextDisplay content={job.description}/>
       </Card>
     </section>
   );

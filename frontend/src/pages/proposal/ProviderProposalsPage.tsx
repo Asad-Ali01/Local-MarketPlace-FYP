@@ -4,10 +4,11 @@ import { Button, Empty, Skeleton, Alert } from "antd";
 import { RefreshCw, FileText } from "lucide-react";
 
 import { useGetMyProposalsQuery } from "@/features/proposal/proposalApi";
-import type { ProposalStatusFilter } from "@/components/proposal/getMyProposals/ProposalFilters";
+
 import ProposalStats from "@/components/proposal/getMyProposals/ProposalStats";
 import ProposalFilters from "@/components/proposal/getMyProposals/ProposalFilters";
 import ProposalCard from "@/components/proposal/getMyProposals/ProposalCard";
+import type { ProposalStatusFilter } from "@/types/proposal.types";
 
 
 
@@ -94,7 +95,7 @@ const ProviderProposalsPage = () => {
       <Alert
         type="error"
         showIcon
-        message="Unable to load your proposals"
+        title="Unable to load your proposals"
         description="Something went wrong while retrieving your proposals."
         action={
           <Button

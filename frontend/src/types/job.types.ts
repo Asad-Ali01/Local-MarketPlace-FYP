@@ -1,11 +1,8 @@
 
 export type JobBudgetType = 'fixed' | 'range';
 
-export type JobStatus =
-  | 'open'
-  | 'in_progress'
-  | 'completed'
-  | 'cancelled';
+export type JobStatus = "OPEN" | "IN_PROGRESS" | "COMPLETED" | "CANCELLED";
+
 
 export interface IJobClient {
   _id: string;
@@ -17,7 +14,10 @@ export interface IJob {
   client: IJobClient;
   title: string;
   description: string;
-  category: string;
+  category: {
+    name:string;
+    _id:string;
+  };
   skills: string[];
   budgetType: JobBudgetType;
   budgetMin: number;
@@ -48,7 +48,9 @@ export interface IApiResponse<T> {
   message: string;
   data: T;
 }
-
+export type IJobWithApplicationStatus = IJob & {
+  hasApplied: boolean;
+};
 export interface IJobbApiResponseWithCursor<T> {
   success: boolean;
   message: string;

@@ -1,8 +1,9 @@
 import { Types } from "mongoose";
 import { Job } from "../models/job.model";
-import { CreateJobInput, JobPaginationOptions, UpdateJobInput } from "../types/job.types";
+import { CreateJobInput, JobPaginationOptions, JobStatus, UpdateJobInput } from "../types/job.types";
 import { buildCursorFilter, getPaginationLimit, getPaginationResult, parseCursor, validateObjectId } from "../utils/sharedUtil";
 import { ApiError } from "../utils/ApiError";
+import Proposal, { IProposal } from "../models/proposal.model";
 
 
 // Create a job for the authenticated client.
@@ -38,22 +39,22 @@ export const getMyJobs = async (
     Object.assign(filter, buildCursorFilter(cursor));
   }
 
-  const jobs = await Job.find(filter)
+  const jobs = await Job.find(filter).populate("category","name")
     .sort({ createdAt: -1, _id: -1 })
     .limit(limit + 1);
 
   return getPaginationResult(jobs, limit);
 };
-
 // Browse open jobs as a provider.
 export const getOpenJobs = async (
+  providerId: string,
   options: JobPaginationOptions = {},
 ) => {
   const limit = getPaginationLimit(options.limit);
   const cursor = parseCursor(options.cursor);
 
-  const filter: Record<string, unknown> = {
-    status: 'open',
+  const filter: Record<string, any> = {
+    status: "OPEN",
   };
 
   if (cursor) {
@@ -63,9 +64,30 @@ export const getOpenJobs = async (
   const jobs = await Job.find(filter)
     .sort({ createdAt: -1, _id: -1 })
     .limit(limit + 1)
-    .populate('client', 'name avatar');
+    .populate("client", "name avatar")
+    .populate("category", "name");
 
-  return getPaginationResult(jobs, limit);
+  // Get IDs of the fetched jobs.
+  const jobIds = jobs.map((job) => job._id);
+
+  // Find proposals submitted by this provider for these jobs.
+  const proposals = await Proposal.find({
+    provider: providerId,
+    job: { $in: jobIds },
+  }).select("job");
+
+  // Create a Set containing job IDs that already have proposals.
+  const appliedJobIds = new Set(
+    proposals.map((proposal) => proposal.job.toString()),
+  );
+
+  // Add hasApplied to each job.
+  const jobsWithApplicationStatus = jobs.map((job) => ({
+    ...job.toObject(),
+    hasApplied: appliedJobIds.has(job._id.toString()),
+  }));
+
+  return getPaginationResult(jobsWithApplicationStatus, limit);
 };
 
 // Get a job by its ID.
@@ -75,7 +97,7 @@ export const getJobById = async (jobId: string) => {
   const job = await Job.findById(jobId).populate(
     'client',
     'name avatar',
-  );
+  ).populate('category','name');
 
   if (!job) {
     throw new ApiError(404, 'Job not found');
@@ -103,7 +125,7 @@ export const updateJob = async (
     throw new ApiError(404, 'Job not found');
   }
 
-  if (job.status !== 'open') {
+  if (job.status !== 'OPEN') {
     throw new ApiError(400, 'Only open jobs can be edited');
   }
 
@@ -147,11 +169,11 @@ export const cancelJob = async (
     throw new ApiError(404, 'Job not found');
   }
 
-  if (job.status !== 'open') {
+  if (job.status !== 'OPEN') {
     throw new ApiError(400, 'Only open jobs can be cancelled');
   }
 
-  job.status = 'cancelled';
+  job.status = 'CANCELLED';
 
   await job.save();
 

@@ -10,7 +10,7 @@ import categoryRouter from './routes/category.route';
 import chatRouter from './routes/chat.route';
 import searchRouter from './routes/search.route';
 import jobRouter from './routes/job.route';
-import proposalRouter from "./routes/proposal.routes"
+import proposalRouter from "./routes/proposal.route"
 import { errorHandler } from "./middleware/error.middleware";
 const app = express();
 

@@ -1,6 +1,6 @@
 import DOMPurify from "dompurify";
 interface Props {
-  content: string;
+  content: string | undefined;
 }
 
 export default function RichTextDisplay({ content }: Props) {

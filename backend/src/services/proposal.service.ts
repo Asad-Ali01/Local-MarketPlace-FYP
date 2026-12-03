@@ -1,7 +1,11 @@
 import mongoose, { Types } from "mongoose";
-import Proposal, { ProposalBudgetType } from "../models/proposal.model";
+import Proposal, { IEstimatedDuration, ProposalBudgetType } from "../models/proposal.model";
 import { Job } from "../models/job.model";
 import { ApiError } from "../utils/ApiError";
+import { User } from "../models/user.model";
+import { Gig } from "../models/gig.model";
+import { Order } from "../models/order.model";
+import { generateOrderNumber } from "../utils/generateOrderNumber";
 
 interface CreateProposalInput {
   jobId: string;
@@ -9,9 +13,10 @@ interface CreateProposalInput {
   coverLetter: string;
   budgetType: ProposalBudgetType;
   proposedBudget: number;
-  estimatedDuration: string;
+  estimatedDuration: IEstimatedDuration;
+  gigId?:string;
 }
-
+type ProposalDecision = "ACCEPTED" | "REJECTED";
 export const createProposalService = async ({
   jobId,
   providerId,
@@ -19,12 +24,13 @@ export const createProposalService = async ({
   budgetType,
   proposedBudget,
   estimatedDuration,
+  gigId,
 }: CreateProposalInput) => {
   const session = await mongoose.startSession();
 
   try {
     const createdProposal = await session.withTransaction(async () => {
-      //  Find the job
+      // Find the job
       const job = await Job.findById(jobId).session(session);
 
       if (!job) {
@@ -32,16 +38,19 @@ export const createProposalService = async ({
       }
 
       // Check whether the job is open
-      if (job.status !== "open") {
-        throw new ApiError(400, "This job is no longer accepting proposals");
+      if (job.status !== "OPEN") {
+        throw new ApiError(
+          400,
+          "This job is no longer accepting proposals",
+        );
       }
 
-      // 3. Prevent the client from applying to their own job
+      // Prevent the client from applying to their own job
       if (job.client.toString() === providerId) {
         throw new ApiError(403, "You cannot apply to your own job");
       }
 
-      // . Check for an existing proposal
+      // Check for an existing proposal
       const existingProposal = await Proposal.findOne({
         job: jobId,
         provider: providerId,
@@ -51,7 +60,7 @@ export const createProposalService = async ({
         throw new ApiError(409, "You have already submitted a proposal");
       }
 
-      //  Create proposal
+      // Create proposal
       const [proposal] = await Proposal.create(
         [
           {
@@ -61,16 +70,17 @@ export const createProposalService = async ({
             budgetType,
             proposedBudget,
             estimatedDuration,
+            ...(gigId ?  { gig: gigId }:{}),
           },
         ],
         { session },
       );
-
-      //  Increment application count
+      console.log("GIG: ",gigId," proposal: ",proposal)
+      // Increment application count
       const updatedJob = await Job.findOneAndUpdate(
         {
           _id: jobId,
-          status: "open",
+          status: "OPEN",
         },
         {
           $inc: { applicationsCount: 1 },
@@ -82,7 +92,10 @@ export const createProposalService = async ({
       );
 
       if (!updatedJob) {
-        throw new ApiError(400, "Job is no longer accepting proposals");
+        throw new ApiError(
+          400,
+          "Job is no longer accepting proposals",
+        );
       }
 
       return proposal;
@@ -100,7 +113,6 @@ export const createProposalService = async ({
     await session.endSession();
   }
 };
-
 export const getMyProposalsService = async (providerId: Types.ObjectId) => {
   const proposals = await Proposal.find({
     provider: providerId,
@@ -168,4 +180,257 @@ export const getSingleProposalService = async (
   }
 
   return proposal;
+};
+
+export const getProposalsByJobService = async (
+  jobId: string,
+  clientId: Types.ObjectId
+) => {
+  // 1. Verify that the job exists and belongs to this client
+  const job = await Job.findOne({
+    _id: jobId,
+    client: clientId,
+  });
+
+  if (!job) {
+    throw new ApiError(
+      404,
+      "Job not found or you are not authorized to view its proposals"
+    );
+  }
+
+  // 2. Fetch all proposals submitted for this job
+ const proposals = await Proposal.find({ job: jobId })
+  .populate("provider", "name avatar")
+  .populate({
+    path: "gig",
+   select: "title description images location status rating totalReviews totalOrders startingPrice tags category subCategory createdAt",
+    populate: [
+      {
+        path: "category",
+        select: "name slug",
+      },
+      {
+        path: "subCategory",
+        select: "name slug",
+      },
+    ],
+  }).sort({createdAt: -1});
+
+  return proposals;
+};
+
+
+
+
+
+export const updateProposalStatusService = async (
+  proposalId: string,
+  clientId: string,
+  status: ProposalDecision
+) => {
+  const session = await mongoose.startSession();
+
+  let updatedProposal = null;
+  let createdOrder = null;
+
+  try {
+    await session.withTransaction(async () => {
+      // 1. Find the proposal
+      const proposal = await Proposal.findById(proposalId)
+        .session(session);
+
+      if (!proposal) {
+        throw new ApiError(404, "Proposal not found");
+      }
+
+      // 2. Verify that the authenticated client owns the job
+      const job = await Job.findOne({
+        _id: proposal.job,
+        client: clientId,
+      }).session(session);
+
+      if (!job) {
+        throw new ApiError(
+          403,
+          "You are not authorized to manage this proposal"
+        );
+      }
+
+      // 3. Only pending proposals can be updated
+      if (proposal.status !== "PENDING") {
+        throw new ApiError(
+          400,
+          "Only pending proposals can be updated"
+        );
+      }
+
+      // 4. Handle rejection
+      if (status === "REJECTED") {
+        updatedProposal = await Proposal.findOneAndUpdate(
+          {
+            _id: proposalId,
+            status: "PENDING",
+          },
+          {
+            $set: { status: "REJECTED" },
+          },
+          {
+            new: true,
+            runValidators: true,
+            session,
+          }
+        );
+
+        if (!updatedProposal) {
+          throw new ApiError(
+            409,
+            "Proposal status has already been changed"
+          );
+        }
+
+        return;
+      }
+
+      // 5. Accepting a proposal: job must still be OPEN
+      const updatedJob = await Job.updateOne(
+        {
+          _id: job._id,
+          client: clientId,
+          status: "OPEN",
+        },
+        {
+          $set: { status: "IN_PROGRESS" },
+        },
+        { session }
+      );
+
+      if (updatedJob.modifiedCount === 0) {
+        throw new ApiError(
+          409,
+          "This job is no longer accepting proposals"
+        );
+      }
+
+      // 6. Accept the selected proposal
+      updatedProposal = await Proposal.findOneAndUpdate(
+        {
+          _id: proposalId,
+          status: "PENDING",
+        },
+        {
+          $set: { status: "ACCEPTED" },
+        },
+        {
+          new: true,
+          runValidators: true,
+          session,
+        }
+      );
+
+      if (!updatedProposal) {
+        throw new ApiError(
+          409,
+          "Proposal status has already been changed"
+        );
+      }
+
+      // 7. Reject all other pending proposals for this job
+      await Proposal.updateMany(
+        {
+          job: job._id,
+          _id: { $ne: proposalId },
+          status: "PENDING",
+        },
+        {
+          $set: { status: "REJECTED" },
+        },
+        { session }
+      );
+
+      // 8. Calculate the order deadline
+      const deadline = new Date();
+
+      const { value, unit } = proposal.estimatedDuration;
+
+      switch (unit) {
+        case "days":
+          deadline.setDate(deadline.getDate() + value);
+          break;
+
+        case "weeks":
+          deadline.setDate(deadline.getDate() + value * 7);
+          break;
+
+        case "months":
+          deadline.setMonth(deadline.getMonth() + value);
+          break;
+      }
+      const orderNumber = await  generateOrderNumber();
+      // 9. Create order from the accepted proposal
+      const [order] = await Order.create(
+        [
+          {
+            title:job.title,
+            proposal: proposal._id,
+            job: proposal.job._id,
+            gig: proposal.gig ?? null,
+            provider: proposal.provider._id,
+            client: clientId,
+            price: proposal.proposedBudget,
+            deadline,
+            status: "in_progress",
+            orderNumber
+          },
+        ],
+        { session }
+      );
+   
+      createdOrder = order;
+    });
+
+    return {
+      proposal: updatedProposal,
+      order: createdOrder,
+    };
+  } finally {
+    await session.endSession();
+  }
+};
+
+
+
+export const getProviderProfileService = async (
+  providerId: string
+) => {
+  // 1. Find the provider
+  const provider = await User.findOne({
+    _id: providerId,
+    role: "provider",
+  })
+    .select("name avatar createdAt")
+    .lean();
+
+  if (!provider) {
+    return null;
+  }
+
+  // 2. Find all published gigs belonging to this provider
+  const gigs = await Gig.find({
+    provider: providerId,
+    status: "published",
+  })
+    .select(
+      "title description images location status rating totalOrders totalReviews category subCategory startingPrice tags createdAt"
+    )
+    .populate("category", "name slug")
+    .populate("subCategory", "name slug")
+    .sort({ createdAt: -1 })
+    .lean();
+
+  // 3. Return the complete public profile
+  return {
+    ...provider,
+    gigs,
+  };
 };

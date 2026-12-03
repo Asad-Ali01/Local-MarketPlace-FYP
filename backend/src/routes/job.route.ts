@@ -10,11 +10,12 @@ import {
 } from '../controllers/job.controller';
 
 import { verifyJWT } from '../middleware/auth.middleware';
+import { authorrizeRoles } from '../middleware/role.middleware';
 
 const router = Router();
 
 // Public routes
-router.get('/open', getOpenJobsController);
+router.get('/open',verifyJWT,authorrizeRoles("provider"), getOpenJobsController);
 
 // Client-only routes
 router.post('/', verifyJWT, createJobController);

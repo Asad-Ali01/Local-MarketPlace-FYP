@@ -9,6 +9,7 @@ export const useSubmitProposal = () => {
     jobId: string,
     data: ICreateProposalRequest
   ) => {
+    console.log("Dataa;",data)
     return await submitProposal({ jobId, data }).unwrap();
   };
 

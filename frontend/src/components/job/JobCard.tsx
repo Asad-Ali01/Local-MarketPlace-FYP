@@ -1,12 +1,12 @@
-import { Card, Tag } from 'antd';
+import { Card, Tag, Tooltip } from 'antd';
 import { BriefcaseBusiness, CalendarDays, Wallet } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import type { IJob } from '@/types/job.types';
+import type { IJob, IJobWithApplicationStatus } from '@/types/job.types';
 import { useNavigate } from 'react-router';
 import RichTextDisplay from '../shared/RickTextDisplay';
 
 interface Props {
-  job: IJob;
+  job: IJobWithApplicationStatus
 }
 
 export default function JobCard({ job }: Props) {
@@ -55,7 +55,7 @@ export default function JobCard({ job }: Props) {
             </h2>
 
             <p className="mt-1 break-words text-sm text-gray-500 [overflow-wrap:anywhere]">
-              {job.category}
+              {job.category?.name}
             </p>
           </div>
         </div>
@@ -124,15 +124,27 @@ export default function JobCard({ job }: Props) {
             View Details
           </Button>
 
-          <Button
-            type="button"
-            className="w-full"
-            onClick={() => {
-             navigate(`/provider/jobs/${job._id}/proposal`);
-            }}
-          >
-            Send Proposal
-          </Button>
+          
+<Tooltip
+  title={
+    job.hasApplied
+      ? "You have already submitted a proposal for this job."
+      : ""
+  }
+>
+  <span>
+    <Button
+      type="button"
+      className="w-full"
+      disabled={job.hasApplied}
+      onClick={() => {
+        navigate(`/provider/jobs/${job._id}/proposal`);
+      }}
+    >
+      {job.hasApplied ? "Proposal Submitted" : "Send Proposal"}
+    </Button>
+  </span>
+</Tooltip>
         </div>
       </div>
     </Card>

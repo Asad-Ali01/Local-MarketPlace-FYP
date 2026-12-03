@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { upload } from "../middleware/multer.middleware";
-import {  createGig,  deleteGig,  getAllGigsByCategory,  getAllMyGigs,  getGigDetailsByGigId,  getGigsDetails, getLocationSuggestions, providerDashBoardStats, updateGig } from "../controllers/gig.controller";
+import {  createGig,  deleteGig,  getAllGigsByCategory,  getAllMyGigs,  getGigDetailsByGigId,  getGigNamesByProviderId,  getGigsDetails, getLocationSuggestions, providerDashBoardStats, updateGig } from "../controllers/gig.controller";
 import { verifyJWT } from "../middleware/auth.middleware";
 import { authorrizeRoles } from "../middleware/role.middleware";
 
@@ -39,4 +39,6 @@ router.route('/details/:gigId').get(getGigDetailsByGigId);
 
 
 router.route('/location/search').get(verifyJWT,authorrizeRoles("provider"),getLocationSuggestions)
+router.route('/name').get(verifyJWT,authorrizeRoles("provider"),getGigNamesByProviderId)
+
 export default router

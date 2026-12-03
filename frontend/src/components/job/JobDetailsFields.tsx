@@ -10,7 +10,7 @@ const { TextArea } = Input;
 interface Props {
   control: Control<CreateJobFormInput>;
   errors: FieldErrors<CreateJobFormValues>;
-  categoryOptions: { label: string; value: string }[];
+  categoryOptions: { label: string; value: string; }[];
 }
 
 export default function JobDetailsFields({ control, errors, categoryOptions }: Props) {

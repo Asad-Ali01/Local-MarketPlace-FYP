@@ -1,6 +1,5 @@
-import { Card, Tag } from 'antd';
+import { Card, Tag, Tooltip } from 'antd';
 import { BriefcaseBusiness, CalendarDays, Users, Wallet } from 'lucide-react';
-
 
 import { Button } from '@/components/ui/button';
 import type { IJob } from '@/types/job.types';
@@ -39,7 +38,7 @@ function formatDate(dateValue: string) {
 
 export default function MyJobCard({ job }: MyJobCardProps) {
   const navigate = useNavigate();
-
+  console.log("JOB: ",job)
   const budget =
     job.budgetType === 'fixed'
       ? `PKR ${job.budgetMin.toLocaleString('en-PK')}`
@@ -65,19 +64,13 @@ export default function MyJobCard({ job }: MyJobCardProps) {
           </div>
 
           <div className="min-w-0 flex-1">
-            <h2 className="break-words text-lg font-semibold text-gray-900">
-              {job.title}
-            </h2>
-            <p className="mt-1 break-words text-sm text-gray-500">
-              {job.category}
-            </p>
+            <h2 className="break-words text-lg font-semibold text-gray-900">{job.title}</h2>
+            <p className="mt-1 break-words text-sm text-gray-500">{job?.category?.name}</p>
           </div>
         </div>
 
         <div>
-          <Tag color={getStatusColor(job.status)}>
-            {job.status.replace(/[_-]/g, ' ')}
-          </Tag>
+          <Tag color={getStatusColor(job.status)}>{job.status.replace(/[_-]/g, ' ')}</Tag>
         </div>
 
         <div className="grid grid-cols-2 gap-3 rounded-xl bg-gray-50 p-4">
@@ -86,9 +79,7 @@ export default function MyJobCard({ job }: MyJobCardProps) {
               <Wallet size={16} />
               Budget
             </div>
-            <p className="mt-2 break-words font-semibold text-gray-900">
-              {budget}
-            </p>
+            <p className="mt-2 break-words font-semibold text-gray-900">{budget}</p>
           </div>
 
           <div className="min-w-0">
@@ -96,9 +87,7 @@ export default function MyJobCard({ job }: MyJobCardProps) {
               <Users size={16} />
               Applications
             </div>
-            <p className="mt-2 font-semibold text-gray-900">
-              {job.applicationsCount ?? 0}
-            </p>
+            <p className="mt-2 font-semibold text-gray-900">{job.applicationsCount ?? 0}</p>
           </div>
         </div>
 
@@ -107,14 +96,35 @@ export default function MyJobCard({ job }: MyJobCardProps) {
           <span>Posted {formatDate(job.createdAt)}</span>
         </div>
 
-        <Button
-          type="button"
-          variant="outline"
-          className="mt-1 w-full"
-          onClick={() => navigate(`/client/jobs/${job._id}`)}
-        >
-          View Details
-        </Button>
+        <div className="mt-1 grid grid-cols-2 gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            className="w-full"
+            onClick={() => navigate(`/client/jobs/${job._id}`)}
+          >
+            View Details
+          </Button>
+
+          <Tooltip
+            title={
+              !job.applicationsCount
+                ? 'No proposals received for this job yet.'
+                : 'View proposals received for this job'
+            }
+          >
+            <span className="block w-full">
+              <Button
+                type="button"
+                className="w-full"
+                disabled={!job.applicationsCount}
+                onClick={() => navigate(`/client/jobs/${job._id}/proposals`)}
+              >
+                View Proposals
+              </Button>
+            </span>
+          </Tooltip>
+        </div>
       </div>
     </Card>
   );

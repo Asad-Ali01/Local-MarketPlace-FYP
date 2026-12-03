@@ -39,7 +39,7 @@ export default function UpdateJobForm({ job, onCancel, onUpdated }: UpdateJobFor
     defaultValues: {
       title: job.title,
       description: job.description,
-      category: job.category,
+      category: job.category.name,
       skills: job.skills.join(', '),
       budgetType: job.budgetType,
       budgetMin: job.budgetMin,

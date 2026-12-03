@@ -1,4 +1,4 @@
-import { createGigService, deleteGigService, getAllGigsByCategoryService, getAllMyGigService, getGigDetailsByGigIdService, getProviderGigInfoService, gigUpdateService, providerDashboardStatsService } from "../services/gig.services";
+import { createGigService, deleteGigService, getAllGigsByCategoryService, getAllMyGigService, getGigDetailsByGigIdService, getGigNamesByProviderIdService, getProviderGigInfoService, gigUpdateService, providerDashboardStatsService } from "../services/gig.services";
 import { ApiError } from "../utils/ApiError";
 import { ApiResponse } from "../utils/ApiRespose";
 import { asyncHandler } from "../utils/asynHandler"
@@ -112,4 +112,12 @@ const getLocationSuggestions = asyncHandler(async(req,res) => {
 
   return res.status(200).json(new ApiResponse(200,locations,"Locations fetched successfully"));
 }) 
-export {createGig,updateGig,getGigsDetails,providerDashBoardStats,getAllGigsByCategory,getAllMyGigs,deleteGig,getGigDetailsByGigId,getLocationSuggestions};
+
+const getGigNamesByProviderId = asyncHandler(async(req,res) => {
+    const providerId = req.user._id.toString();
+    const response = await getGigNamesByProviderIdService(providerId);
+
+    return res.status(200).json(new ApiResponse(200,response,"Gig Names fetched successfully"))
+
+})
+export {createGig,updateGig,getGigsDetails,providerDashBoardStats,getAllGigsByCategory,getAllMyGigs,deleteGig,getGigDetailsByGigId,getLocationSuggestions,getGigNamesByProviderId};

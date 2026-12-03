@@ -57,13 +57,13 @@ export const getMyJobsController = asyncHandler(
 export const getOpenJobsController = asyncHandler(
   async (req: Request, res: Response) => {
     const limit = Number(req.query.limit) || 10;
-
+    const providerId = req.user._id.toString()
     const cursor =
       typeof req.query.cursor === 'string'
         ? req.query.cursor
         : undefined;
 
-    const jobs = await getOpenJobs({ limit, cursor });
+    const jobs = await getOpenJobs(providerId,{ limit, cursor });
 
     return res
       .status(200)

@@ -15,7 +15,7 @@ import type { ServerValidationError } from '@/types/job.types';
 import { useEffect } from 'react';
 
 interface Props {
-  categoryOptions: { label: string; value: string }[];
+  categoryOptions: { label: string; value: string; }[];
   onSubmit: (values: CreateJobFormValues) => Promise<void>;
   isSubmitting: boolean;
   serverValidationErrors: ServerValidationError[];

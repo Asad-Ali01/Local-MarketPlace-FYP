@@ -2,12 +2,19 @@ import { createApi } from '@reduxjs/toolkit/query/react';
 
 import { baseQueryWithReauth } from '@/api/baseQuery';
 
-import type { IApiResponse, ICreateJobRequest, IJob, IJobbApiResponseWithCursor, IUpdateJobRequest } from '@/types/job.types';
+import type {
+  IApiResponse,
+  ICreateJobRequest,
+  IJob,
+  IJobbApiResponseWithCursor,
+  IJobWithApplicationStatus,
+  IUpdateJobRequest,
+} from '@/types/job.types';
 
 export const jobApi = createApi({
   reducerPath: 'jobApi',
   baseQuery: baseQueryWithReauth,
-  tagTypes: ['Job'],
+  tagTypes: ['Job', 'Proposals'],
 
   endpoints: (builder) => ({
     createJobApi: builder.mutation<IApiResponse<IJob>, ICreateJobRequest>({
@@ -19,18 +26,28 @@ export const jobApi = createApi({
 
       invalidatesTags: [{ type: 'Job', id: 'MY_JOBS' }],
     }),
-    getOpenJobsApi: builder.query<
-      IJobbApiResponseWithCursor<IJob[]>,
-      {
-        limit?: number;
-        cursor?: string;
-      }
-    >({
-      query: ({ limit = 10, cursor } = {}) => ({
+  getOpenJobs: builder.infiniteQuery<
+ IJobbApiResponseWithCursor<IJobWithApplicationStatus[]>,
+  { limit?: number },
+  string | null
+>({
+      query: ({ queryArg, pageParam }) => ({
         url: '/jobs/open',
         method: 'GET',
-        params: { limit, cursor },
+        params: {
+          limit: queryArg.limit ?? 10,
+          ...(pageParam ? { cursor: pageParam } : {}),
+        },
       }),
+
+      infiniteQueryOptions: {
+        initialPageParam: null,
+
+        getNextPageParam: (lastPage) => {
+          return lastPage.data.nextCursor ?? undefined;
+        },
+      },
+
       providesTags: [{ type: 'Job', id: 'OPEN_JOBS' }],
     }),
     getJobByIdApi: builder.query<IApiResponse<IJob>, string>({
@@ -60,18 +77,15 @@ export const jobApi = createApi({
         url: '/jobs/mine',
         method: 'GET',
       }),
-      providesTags: (result) => [
-        { type: 'Job', id: 'MY_JOBS' },
-      
-      ],
+      providesTags: (result) => [{ type: 'Job', id: 'MY_JOBS' }],
     }),
   }),
 });
 
 export const {
   useCreateJobApiMutation,
-  useGetOpenJobsApiQuery,
+  useGetOpenJobsInfiniteQuery,
   useGetJobByIdApiQuery,
   useUpdateJobApiMutation,
-  useGetMyJobsApiQuery
+  useGetMyJobsApiQuery,
 } = jobApi;

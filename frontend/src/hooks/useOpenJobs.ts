@@ -1,5 +1,4 @@
-import { useGetOpenJobsApiQuery } from "@/features/job/jobApi";
-
+import { useGetOpenJobsInfiniteQuery } from "@/features/job/jobApi";
 
 export default function useOpenJobs() {
   const {
@@ -7,16 +6,26 @@ export default function useOpenJobs() {
     isLoading,
     isFetching,
     isError,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
     refetch,
-  } = useGetOpenJobsApiQuery({ limit: 10 });
+  } = useGetOpenJobsInfiniteQuery({
+    limit: 10,
+  });
+
+  const jobs = data?.pages.flatMap(
+    (page) => page.data.results,
+  ) ?? [];
 
   return {
-    jobs: data?.data.results ?? [],
-    hasMore: data?.data.hasMore ?? false,
-    nextCursor: data?.data.nextCursor ?? null,
+    jobs,
+    hasMore: hasNextPage,
     isLoading,
     isFetching,
     isError,
+    isFetchingNextPage,
+    loadMore: fetchNextPage,
     refetch,
   };
 }

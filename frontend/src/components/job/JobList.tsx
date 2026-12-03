@@ -1,10 +1,10 @@
 
 
 import JobCard from './JobCard';
-import type { IJob } from '@/types/job.types';
+import type { IJob, IJobWithApplicationStatus } from '@/types/job.types';
 
 interface Props {
-  jobs: IJob[];
+  jobs: IJobWithApplicationStatus[];
 }
 
 export default function JobList({ jobs }: Props) {

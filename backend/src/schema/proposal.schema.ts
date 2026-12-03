@@ -1,3 +1,4 @@
+
 import { z } from "zod";
 
 export const createProposalSchema = z.object({
@@ -17,11 +18,21 @@ export const createProposalSchema = z.object({
     })
     .positive("Proposed budget must be greater than 0"),
 
-  estimatedDuration: z
-    .string()
-    .trim()
-    .min(1, "Estimated duration is required")
-    .max(100, "Estimated duration cannot exceed 100 characters"),
+  estimatedDuration: z.object({
+    value: z
+      .number({
+        error: "Duration value is required",
+      })
+      .int("Duration must be a whole number")
+      .min(1, "Duration must be at least 1")
+      .max(100, "Duration cannot exceed 100"),
+
+    unit: z.enum(["days", "weeks", "months"], {
+      error: "Duration unit must be days, weeks, or months",
+    }),
+  }),
+
+  gigId: z.string().nullable().optional(),
 });
 
 export type CreateProposalInput = z.infer<

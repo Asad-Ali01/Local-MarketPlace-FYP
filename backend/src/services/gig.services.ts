@@ -324,5 +324,16 @@ const gigUpdateService = async (
   return { gig };
 };
 
+ const getGigNamesByProviderIdService = async (
+  providerId: string
+) => {
+  const gigs = await Gig.find({
+    provider: providerId,
+    status: "published",
+  })
+    .select("_id title")
+    .lean();
 
-export {createGigService,deleteGigService,getAllMyGigService,getAllGigsByCategoryService,gigUpdateService,providerDashboardStatsService,getProviderGigInfoService,getGigDetailsByGigIdService}
+  return gigs;
+};
+export {createGigService,deleteGigService,getAllMyGigService,getAllGigsByCategoryService,gigUpdateService,providerDashboardStatsService,getProviderGigInfoService,getGigDetailsByGigIdService,getGigNamesByProviderIdService}

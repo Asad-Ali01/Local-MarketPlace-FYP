@@ -16,14 +16,14 @@ export interface JobPaginationOptions {
   limit?: number;
   cursor?: string;
 }
-export type JobStatus = "open" | "in_progress" | "completed" | "cancelled";
+export type JobStatus = "OPEN" | "IN_PROGRESS" | "COMPLETED" | "CANCELLED";
 
 export type UpdateJobInput = Partial<CreateJobInput>;
 export interface IJob extends Document {
   client: Types.ObjectId;
   title: string;
   description: string;
-  category: string;
+  category: Types.ObjectId | string;
   skills: string[];
   budgetType: JobBudgetType;
   budgetMin: number;

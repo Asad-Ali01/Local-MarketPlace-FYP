@@ -27,7 +27,7 @@ export default function CreateJobPage() {
   const categoryOptions = (categoriesResponse?.data ?? []).map(
     (category) => ({
       label: category.name,
-      value: category.name,
+      value: category._id,
     }),
   );
 

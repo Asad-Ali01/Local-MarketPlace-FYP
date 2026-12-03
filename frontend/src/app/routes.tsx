@@ -40,6 +40,7 @@ import MyJobsPage from '@/pages/job/MyJobsPage';
 import SubmitProposalPage from '@/pages/proposal/SubmitProposalPage';
 import ProviderProposalsPage from '@/pages/proposal/ProviderProposalsPage';
 import ProviderProposalDetailsPage from '@/pages/proposal/ProviderProposalDetailsPage';
+import ClientJobProposalsPage from '@/pages/client/ClientJobProposalsPage';
 function AppRoutes() {
   return (
     <>
@@ -128,6 +129,7 @@ function AppRoutes() {
             <Route index element={<ClientDashboard />} />
             <Route path="jobs" element={<MyJobsPage />} />
             <Route path="jobs/:jobId" element={<JobDetailspage />} />
+            <Route path="jobs/:jobId/proposals" element={<ClientJobProposalsPage />} />
 
             <Route path="messages">
               <Route

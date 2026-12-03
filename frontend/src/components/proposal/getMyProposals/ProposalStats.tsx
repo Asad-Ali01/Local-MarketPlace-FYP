@@ -7,7 +7,7 @@ interface ProposalStatsProps {
     pending: number;
     accepted: number;
     rejected: number;
-    withdrawn: number;
+    withdrawn?: number;
   };
 }
 
@@ -37,21 +37,30 @@ const ProposalStats = ({ stats }: ProposalStatsProps) => {
       icon: XCircle,
       color: '#dc2626',
     },
-    {
-      label: 'Withdrawn',
-      value: stats.withdrawn,
-      icon: Ban,
-      color: '#64748b',
-    },
+   ...(
+      stats.withdrawn != undefined ?
+      [
+
+        {
+          label: 'Withdrawn',
+          value: stats.withdrawn,
+          icon: Ban,
+          color: '#64748b',
+        }
+      ]
+    :
+    []
+    )
+   ,
   ];
 
   return (
-    <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-5">
+    <div className={`grid grid-cols-2 gap-4 md:grid-cols-3 ${Object.keys(stats).length == 4 ? "xl:grid-cols-4" : "xl:grid-cols-5"}`}>
       {items.map((item) => {
         const Icon = item.icon;
 
         return (
-          <Card key={item.label} className="!rounded-xl" styles={{ body: { padding: 18 } }}>
+          <Card key={item.label} className="!rounded-xl " styles={{ body: { padding: 18 } }}>
             <div className="mb-3 flex items-center justify-between">
               <span className="text-sm text-muted-foreground">{item.label}</span>
 

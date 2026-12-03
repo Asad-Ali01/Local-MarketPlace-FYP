@@ -70,16 +70,17 @@ export const getPaginationResult = <
   const hasMore = documents.length > limit;
   const results = documents.slice(0, limit);
   const lastDocument = results[results.length - 1];
-
-  return {
-    results,
-    hasMore,
-    nextCursor:
-      hasMore && lastDocument
+  const nextCursor =  hasMore && lastDocument
         ? encodeCursor({
             createdAt: lastDocument.createdAt.toISOString(),
             _id: lastDocument._id.toString(),
           })
-        : null,
+        : null
+ 
+  return {
+    results,
+    hasMore,
+    nextCursor
+     
   };
 };

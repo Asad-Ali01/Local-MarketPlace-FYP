@@ -8,6 +8,7 @@ export interface IImage {
   url: string;
   public_id: string;
   slot: number;
+  _id:string;
 }
 export interface ILocation {
   type: 'Point';
@@ -20,8 +21,22 @@ export interface IAvatar {
   public_id: string;
 }
 export interface IProvider {
-  name: string;
   _id: string;
+  name: string;
+  email: string;
+  avatar?: {
+    url: string;
+    public_id: string;
+    _id?: string;
+  };
+  location?: {
+    type: 'Point';
+    coordinates: [number, number];
+  };
+  title?: string;
+  rating?: number;
+  reviewsCount?: number;
+  skills?: string[];
 }
 export interface IGig {
   _id: string;
@@ -45,6 +60,7 @@ export interface IGig {
   totalOrders: number;
   totalReviews: number;
   rating: number;
+  createdAt:string
 }
 
 export interface ICreateGigResponse extends IGig {}
@@ -99,7 +115,12 @@ export interface IGetLocationSuggestionsResponse {
     city: string;
   }[];
 }
-
+export interface IGetGigsNameByProviderId {
+  data: {
+    _id: string;
+    title: string;
+  }[] | null;
+}
 export interface IGetGigDetailsById extends IGig {
   data: IGig;
 }

@@ -27,9 +27,9 @@ const jobSchema = new Schema<IJob>(
     },
 
     category: {
-      type: String,
+      type: Types.ObjectId,
+      ref:'Category',
       required: [true, "Job category is required"],
-      trim: true,
     },
 
     skills: {
@@ -82,8 +82,8 @@ const jobSchema = new Schema<IJob>(
 
     status: {
       type: String,
-      enum: ["open", "in_progress", "completed", "cancelled"],
-      default: "open",
+      enum: ["OPEN", "IN_PROGRESS", "COMPLETED", "CANCELLED"],
+      default: "OPEN",
     },
   },
   {

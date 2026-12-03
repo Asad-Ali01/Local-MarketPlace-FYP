@@ -4,6 +4,9 @@ import type {
   ICreateGigResponse,
   IGetAllMyGigsResponse,
   IGetGigDetailsById,
+
+  IGetGigsNameByProviderId,
+
   IGetLocationSuggestionsResponse,
   IGetMyGigDetailsResponse,
   IGig,
@@ -85,6 +88,12 @@ export const gigApi = createApi({
         method: 'GET',
       }),
     }),
+     getGigNameByProviderId: builder.query<IGetGigsNameByProviderId, void>({
+      query: () => ({
+        url: `/gig/name`,
+        method: 'GET',
+      }),
+    }),
   }),
 });
 
@@ -97,4 +106,5 @@ export const {
   useDeleteGigMutation,
   useGigDetailsByGigIdQuery,
   useLazyGetLocationSuggestionsQuery,
+  useGetGigNameByProviderIdQuery
 } = gigApi;

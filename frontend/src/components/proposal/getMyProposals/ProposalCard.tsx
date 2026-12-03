@@ -5,6 +5,7 @@ import { useState } from 'react';
 import type { IGetAllMyProposal } from '@/types/proposal.types';
 import { useWithdrawProposalMutation } from '@/features/proposal/proposalApi';
 import { useNavigate } from 'react-router';
+import RichTextDisplay from '@/components/shared/RickTextDisplay';
 
 interface ProposalCardProps {
   proposal: IGetAllMyProposal;
@@ -21,12 +22,12 @@ const ProposalCard = ({ proposal }: ProposalCardProps) => {
   const [isWithdrawModalOpen, setIsWithdrawModalOpen] = useState(false);
   const [withDrawProposalApi, { isLoading }] = useWithdrawProposalMutation();
   const job = proposal.job;
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   const status = statusConfig[proposal.status] ?? {
     label: proposal.status,
     color: 'default',
   };
-  
+
   const formattedDate = new Date(proposal.createdAt).toLocaleDateString('en-PK', {
     day: 'numeric',
     month: 'short',
@@ -37,19 +38,18 @@ const ProposalCard = ({ proposal }: ProposalCardProps) => {
   const proposalId = proposal._id;
   const handleViewDetails = () => {
     // Add navigation later
-    navigate(`/provider/proposals/${proposalId}`)
+    navigate(`/provider/proposals/${proposalId}`);
   };
 
   // Handle Withdraw Proposal
   const handleWithdraw = async (proposalId: string) => {
     try {
       await withDrawProposalApi(proposalId).unwrap();
-      console.log()
+      console.log();
       setIsWithdrawModalOpen(false);
-    } catch (error:any) {
-      const errMessage = error.data.message || "Proposal failed to withdrawn ."
-      message.error(errMessage)
-   
+    } catch (error: any) {
+      const errMessage = error.data.message || 'Proposal failed to withdrawn .';
+      message.error(errMessage);
     }
   };
 
@@ -58,15 +58,15 @@ const ProposalCard = ({ proposal }: ProposalCardProps) => {
       key: 'view',
       label: 'View Details',
     },
-     ...(proposal.status === "PENDING"
-    ? [
-        {
-          key: "withdraw",
-          label: "Withdraw Proposal",
-          danger: true,
-        },
-      ]
-    : []),
+    ...(proposal.status === 'PENDING'
+      ? [
+          {
+            key: 'withdraw',
+            label: 'Withdraw Proposal',
+            danger: true,
+          },
+        ]
+      : []),
   ];
 
   const handleMenuClick: MenuProps['onClick'] = ({ key }) => {
@@ -105,14 +105,14 @@ const ProposalCard = ({ proposal }: ProposalCardProps) => {
                 <Button
                   type="text"
                   icon={<MoreVertical size={19} />}
-                  // className="flex items-center justify-center "
+           
                 />
               </Dropdown>
             </div>
           </div>
 
           {/* Proposal details */}
-          <p className="line-clamp-2 text-sm text-muted-foreground">{proposal.coverLetter}</p>
+          <RichTextDisplay content={proposal.coverLetter}/>
 
           <div className="grid grid-cols-1 gap-4 rounded-lg bg-muted/40 p-4 sm:grid-cols-3">
             <div className="flex items-center gap-2">
@@ -129,7 +129,16 @@ const ProposalCard = ({ proposal }: ProposalCardProps) => {
 
               <div>
                 <p className="text-xs text-muted-foreground">Duration</p>
-                <p className="font-semibold">{proposal.estimatedDuration}</p>
+                <div>
+                  {proposal.estimatedDuration.unit && proposal.estimatedDuration.value ? (
+                    <div className='flex gap-1'>
+                      <p className="font-semibold">{proposal.estimatedDuration.value}</p>
+                      <p className="font-semibold">{proposal.estimatedDuration.unit}</p>
+                    </div>
+                  ) : (
+                    <p>Failed to load</p>
+                  )}
+                </div>
               </div>
             </div>
 

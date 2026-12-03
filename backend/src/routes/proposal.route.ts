@@ -1,14 +1,24 @@
+
 import { Router } from "express";
 
-import { createProposalController, getMyProposalsController, getSingleProposalController, withdrawProposalController } from "../controllers/proposal.controller";
+import {
+  createProposalController,
+  getMyProposalsController,
+  getSingleProposalController,
+  withdrawProposalController,
+  getProposalsByJobController,
+  updateProposalStatusController,
+  getProviderProfileController,
+} from "../controllers/proposal.controller";
+
 import { verifyJWT } from "../middleware/auth.middleware";
 import { authorrizeRoles } from "../middleware/role.middleware";
 import { validate } from "../middleware/validate.middleware";
 import { createProposalSchema } from "../schema/proposal.schema";
 
-
 const router = Router();
 
+// Provider: Create proposal
 router.post(
   "/:jobId",
   verifyJWT,
@@ -16,6 +26,8 @@ router.post(
   validate(createProposalSchema),
   createProposalController
 );
+
+// Provider: Get all my proposals
 router.get(
   "/mine",
   verifyJWT,
@@ -23,6 +35,7 @@ router.get(
   getMyProposalsController
 );
 
+// Provider: Withdraw proposal
 router.patch(
   "/:proposalId/withdraw",
   verifyJWT,
@@ -30,11 +43,31 @@ router.patch(
   withdrawProposalController
 );
 
-// Fetch single proposal
+// Provider: Get single proposal
 router.get(
   "/:proposalId",
   verifyJWT,
   authorrizeRoles("provider"),
   getSingleProposalController
+);
+
+// Client: Get all proposals for a specific job
+router.get(
+  "/job/:jobId",
+  verifyJWT,
+  authorrizeRoles("client"),
+  getProposalsByJobController
+);
+
+
+router.patch(
+  "/:proposalId/status",
+  verifyJWT,
+  authorrizeRoles("client"),
+  updateProposalStatusController
+);
+router.get(
+  "/:providerId/profile",
+  getProviderProfileController
 );
 export default router;
