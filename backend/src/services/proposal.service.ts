@@ -1,11 +1,15 @@
 import mongoose, { Types } from "mongoose";
-import Proposal, { IEstimatedDuration, ProposalBudgetType } from "../models/proposal.model";
+import Proposal, {
+  IEstimatedDuration,
+  ProposalBudgetType,
+} from "../models/proposal.model";
 import { Job } from "../models/job.model";
 import { ApiError } from "../utils/ApiError";
 import { User } from "../models/user.model";
 import { Gig } from "../models/gig.model";
 import { Order } from "../models/order.model";
 import { generateOrderNumber } from "../utils/generateOrderNumber";
+import Review from "../models/review.model";
 
 interface CreateProposalInput {
   jobId: string;
@@ -14,7 +18,7 @@ interface CreateProposalInput {
   budgetType: ProposalBudgetType;
   proposedBudget: number;
   estimatedDuration: IEstimatedDuration;
-  gigId?:string;
+  gigId?: string;
 }
 type ProposalDecision = "ACCEPTED" | "REJECTED";
 export const createProposalService = async ({
@@ -39,10 +43,7 @@ export const createProposalService = async ({
 
       // Check whether the job is open
       if (job.status !== "OPEN") {
-        throw new ApiError(
-          400,
-          "This job is no longer accepting proposals",
-        );
+        throw new ApiError(400, "This job is no longer accepting proposals");
       }
 
       // Prevent the client from applying to their own job
@@ -70,12 +71,12 @@ export const createProposalService = async ({
             budgetType,
             proposedBudget,
             estimatedDuration,
-            ...(gigId ?  { gig: gigId }:{}),
+            ...(gigId ? { gig: gigId } : {}),
           },
         ],
         { session },
       );
-      console.log("GIG: ",gigId," proposal: ",proposal)
+      console.log("GIG: ", gigId, " proposal: ", proposal);
       // Increment application count
       const updatedJob = await Job.findOneAndUpdate(
         {
@@ -92,10 +93,7 @@ export const createProposalService = async ({
       );
 
       if (!updatedJob) {
-        throw new ApiError(
-          400,
-          "Job is no longer accepting proposals",
-        );
+        throw new ApiError(400, "Job is no longer accepting proposals");
       }
 
       return proposal;
@@ -113,7 +111,9 @@ export const createProposalService = async ({
     await session.endSession();
   }
 };
-export const getMyProposalsService = async (providerId: Types.ObjectId) => {
+export const getMyProposalsProviderService = async (
+  providerId: Types.ObjectId,
+) => {
   const proposals = await Proposal.find({
     provider: providerId,
   })
@@ -126,10 +126,35 @@ export const getMyProposalsService = async (providerId: Types.ObjectId) => {
 
   return proposals;
 };
+export const getMyProposalsClientService = async (clientId: Types.ObjectId) => {
+  // 1. Fetch only jobs belonging to this client
+  const jobs = await Job.find({
+    client: clientId,
+  }).select("_id");
 
+  // 2. Extract job IDs
+  const jobIds = jobs.map((job) => job._id);
+  if (!jobIds.length) return [];
+  // 3. Fetch proposals associated with those jobs
+  const proposals = await Proposal.find({
+    job: { $in: jobIds },
+  })
+    .populate({
+      path: "job",
+      select: "title status budgetType budgetMin budgetMax",
+    })
+    .populate({
+      path: "provider",
+      select: "name email avatar",
+    })
+    .sort({ createdAt: -1 })
+    .lean();
+
+  return proposals;
+};
 export const withdrawProposalService = async (
   proposalId: string,
-  providerId: Types.ObjectId
+  providerId: Types.ObjectId,
 ) => {
   if (!proposalId) {
     throw new ApiError(400, "Proposal ID is required");
@@ -148,32 +173,49 @@ export const withdrawProposalService = async (
     },
     {
       returnDocument: "after",
-    }
+    },
   );
 
   if (!proposal) {
-    throw new ApiError(
-      404,
-      "Proposal not found or it cannot be withdrawn"
-    );
+    throw new ApiError(404, "Proposal not found or it cannot be withdrawn");
   }
 
   return {};
 };
 
-
 export const getSingleProposalService = async (
   proposalId: string,
-  providerId: Types.ObjectId
+  userId: Types.ObjectId,
 ) => {
   if (!mongoose.isValidObjectId(proposalId)) {
     throw new ApiError(400, "Invalid proposal ID");
   }
-
-  const proposal = await Proposal.findOne({
-    _id: proposalId,
-    provider: providerId,
-  }).populate("job");
+  const [proposal] = await Proposal.aggregate([
+    {
+      $match: {
+        _id: new Types.ObjectId(proposalId),
+      },
+    },
+    {
+      $lookup: {
+        from: "jobs",
+        localField: "job",
+        foreignField: "_id",
+        as: "job",
+      },
+    },
+    {
+      $unwind: "$job",
+    },
+    {
+      $match: {
+        $or: [
+          { provider: new Types.ObjectId(userId) },
+          { "job.client": new Types.ObjectId(userId) },
+        ],
+      },
+    },
+  ]);
 
   if (!proposal) {
     throw new ApiError(404, "Proposal not found");
@@ -184,7 +226,7 @@ export const getSingleProposalService = async (
 
 export const getProposalsByJobService = async (
   jobId: string,
-  clientId: Types.ObjectId
+  clientId: Types.ObjectId,
 ) => {
   // 1. Verify that the job exists and belongs to this client
   const job = await Job.findOne({
@@ -195,39 +237,37 @@ export const getProposalsByJobService = async (
   if (!job) {
     throw new ApiError(
       404,
-      "Job not found or you are not authorized to view its proposals"
+      "Job not found or you are not authorized to view its proposals",
     );
   }
 
   // 2. Fetch all proposals submitted for this job
- const proposals = await Proposal.find({ job: jobId })
-  .populate("provider", "name avatar")
-  .populate({
-    path: "gig",
-   select: "title description images location status rating totalReviews totalOrders startingPrice tags category subCategory createdAt",
-    populate: [
-      {
-        path: "category",
-        select: "name slug",
-      },
-      {
-        path: "subCategory",
-        select: "name slug",
-      },
-    ],
-  }).sort({createdAt: -1});
+  const proposals = await Proposal.find({ job: jobId })
+    .populate("provider", "name avatar")
+    .populate({
+      path: "gig",
+      select:
+        "title description images location status rating totalReviews totalOrders startingPrice tags category subCategory createdAt",
+      populate: [
+        {
+          path: "category",
+          select: "name slug",
+        },
+        {
+          path: "subCategory",
+          select: "name slug",
+        },
+      ],
+    })
+    .sort({ createdAt: -1 });
 
   return proposals;
 };
 
-
-
-
-
 export const updateProposalStatusService = async (
   proposalId: string,
   clientId: string,
-  status: ProposalDecision
+  status: ProposalDecision,
 ) => {
   const session = await mongoose.startSession();
 
@@ -237,8 +277,7 @@ export const updateProposalStatusService = async (
   try {
     await session.withTransaction(async () => {
       // 1. Find the proposal
-      const proposal = await Proposal.findById(proposalId)
-        .session(session);
+      const proposal = await Proposal.findById(proposalId).session(session);
 
       if (!proposal) {
         throw new ApiError(404, "Proposal not found");
@@ -253,16 +292,13 @@ export const updateProposalStatusService = async (
       if (!job) {
         throw new ApiError(
           403,
-          "You are not authorized to manage this proposal"
+          "You are not authorized to manage this proposal",
         );
       }
 
       // 3. Only pending proposals can be updated
       if (proposal.status !== "PENDING") {
-        throw new ApiError(
-          400,
-          "Only pending proposals can be updated"
-        );
+        throw new ApiError(400, "Only pending proposals can be updated");
       }
 
       // 4. Handle rejection
@@ -279,14 +315,11 @@ export const updateProposalStatusService = async (
             new: true,
             runValidators: true,
             session,
-          }
+          },
         );
 
         if (!updatedProposal) {
-          throw new ApiError(
-            409,
-            "Proposal status has already been changed"
-          );
+          throw new ApiError(409, "Proposal status has already been changed");
         }
 
         return;
@@ -302,14 +335,11 @@ export const updateProposalStatusService = async (
         {
           $set: { status: "IN_PROGRESS" },
         },
-        { session }
+        { session },
       );
 
       if (updatedJob.modifiedCount === 0) {
-        throw new ApiError(
-          409,
-          "This job is no longer accepting proposals"
-        );
+        throw new ApiError(409, "This job is no longer accepting proposals");
       }
 
       // 6. Accept the selected proposal
@@ -325,14 +355,11 @@ export const updateProposalStatusService = async (
           new: true,
           runValidators: true,
           session,
-        }
+        },
       );
 
       if (!updatedProposal) {
-        throw new ApiError(
-          409,
-          "Proposal status has already been changed"
-        );
+        throw new ApiError(409, "Proposal status has already been changed");
       }
 
       // 7. Reject all other pending proposals for this job
@@ -345,7 +372,7 @@ export const updateProposalStatusService = async (
         {
           $set: { status: "REJECTED" },
         },
-        { session }
+        { session },
       );
 
       // 8. Calculate the order deadline
@@ -366,12 +393,12 @@ export const updateProposalStatusService = async (
           deadline.setMonth(deadline.getMonth() + value);
           break;
       }
-      const orderNumber = await  generateOrderNumber();
+      const orderNumber = await generateOrderNumber();
       // 9. Create order from the accepted proposal
       const [order] = await Order.create(
         [
           {
-            title:job.title,
+            title: job.title,
             proposal: proposal._id,
             job: proposal.job._id,
             gig: proposal.gig ?? null,
@@ -380,12 +407,17 @@ export const updateProposalStatusService = async (
             price: proposal.proposedBudget,
             deadline,
             status: "in_progress",
-            orderNumber
+            orderNumber,
+            estimatedDuration: {
+              unit: proposal.estimatedDuration.unit,
+              value: proposal.estimatedDuration.value,
+            },
+            budgetType: proposal.budgetType,
           },
         ],
-        { session }
+        { session },
       );
-   
+
       createdOrder = order;
     });
 
@@ -396,41 +428,4 @@ export const updateProposalStatusService = async (
   } finally {
     await session.endSession();
   }
-};
-
-
-
-export const getProviderProfileService = async (
-  providerId: string
-) => {
-  // 1. Find the provider
-  const provider = await User.findOne({
-    _id: providerId,
-    role: "provider",
-  })
-    .select("name avatar createdAt")
-    .lean();
-
-  if (!provider) {
-    return null;
-  }
-
-  // 2. Find all published gigs belonging to this provider
-  const gigs = await Gig.find({
-    provider: providerId,
-    status: "published",
-  })
-    .select(
-      "title description images location status rating totalOrders totalReviews category subCategory startingPrice tags createdAt"
-    )
-    .populate("category", "name slug")
-    .populate("subCategory", "name slug")
-    .sort({ createdAt: -1 })
-    .lean();
-
-  // 3. Return the complete public profile
-  return {
-    ...provider,
-    gigs,
-  };
 };

@@ -1,4 +1,5 @@
 import mongoose, { Document, Types } from "mongoose";
+import { IEstimatedDuration, ProposalBudgetType } from "./proposal.model";
 
 export interface IOrder extends Document {
   proposal: Types.ObjectId;
@@ -7,7 +8,7 @@ export interface IOrder extends Document {
 
   provider: Types.ObjectId;
   client: Types.ObjectId;
-  title:string
+  title: string;
   status:
     | "pending"
     | "in_progress"
@@ -19,10 +20,12 @@ export interface IOrder extends Document {
   price: number;
   deadline?: Date;
   deliveryDate?: Date;
-
+  budgetType: ProposalBudgetType;
+  estimatedDuration: IEstimatedDuration;
   orderNumber: string;
   createdAt: Date;
   updatedAt: Date;
+  revisionReason: string;
 }
 
 const orderSchema = new mongoose.Schema<IOrder>(
@@ -51,21 +54,37 @@ const orderSchema = new mongoose.Schema<IOrder>(
       ref: "User",
       required: true,
     },
-
-orderNumber: {
-  type: String,
-  required: true,
-  unique: true,
-},
+    budgetType: {
+      type: String,
+      enum: Object.values(ProposalBudgetType),
+      required: true,
+    },
+    estimatedDuration: {
+      value: {
+        type: Number,
+        required: true,
+        min: 1,
+      },
+      unit: {
+        type: String,
+        enum: ["days", "weeks", "months"],
+        required: true,
+      },
+    },
+    orderNumber: {
+      type: String,
+      required: true,
+      unique: true,
+    },
     client: {
       type: Types.ObjectId,
       ref: "User",
       required: true,
     },
-    title:{
-      type:String,
-      required:true,
-      trim:true
+    title: {
+      type: String,
+      required: true,
+      trim: true,
     },
     status: {
       type: String,
@@ -85,7 +104,10 @@ orderNumber: {
       required: true,
       min: 1,
     },
-
+    revisionReason: {
+      type: String,
+      trim: true,
+    },
     deadline: {
       type: Date,
     },

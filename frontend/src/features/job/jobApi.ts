@@ -10,11 +10,12 @@ import type {
   IJobWithApplicationStatus,
   IUpdateJobRequest,
 } from '@/types/job.types';
+import { baseApi } from '@/api/baseApi';
 
-export const jobApi = createApi({
-  reducerPath: 'jobApi',
-  baseQuery: baseQueryWithReauth,
-  tagTypes: ['Job', 'Proposals'],
+export const jobApi = baseApi.injectEndpoints({
+  // reducerPath: 'jobApi',
+  // baseQuery: baseQueryWithReauth,
+  // tagTypes: ['Job', 'Proposals'],
 
   endpoints: (builder) => ({
     createJobApi: builder.mutation<IApiResponse<IJob>, ICreateJobRequest>({

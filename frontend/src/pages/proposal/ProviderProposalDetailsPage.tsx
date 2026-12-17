@@ -6,7 +6,7 @@ import ProviderProposalDetails from "@/components/proposal/getMyProposals/Provid
 
 
 
-const ProviderProposalDetailsPage = () => {
+const ProviderProposalDetailsPage = ({role}:{role:"client" | "provider"}) => {
   const { proposalId } = useParams<{
     proposalId: string;
   }>();
@@ -19,7 +19,7 @@ const ProviderProposalDetailsPage = () => {
   } = useGetSingleProposalQuery(proposalId!, {
     skip: !proposalId,
   });
-
+  
   if (!proposalId) {
     return <Alert type="warning" message="Invalid proposal ID" />;
   }
@@ -64,9 +64,9 @@ const ProviderProposalDetailsPage = () => {
       </div>
     );
   }
-
+console.log("P :",proposal )
   return (
-    <ProviderProposalDetails proposal={proposal.data} />
+    <ProviderProposalDetails role={role} proposal={proposal.data} />
   );
 };
 

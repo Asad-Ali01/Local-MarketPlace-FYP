@@ -19,6 +19,7 @@ import { chatApi } from '@/features/chat/chatApi';
 import chatReducer from '@/features/chat/chatSlice';
 import { searchApi } from '@/features/search/searchApi';
 import { jobApi } from '@/features/job/jobApi';
+import { baseApi } from '@/api/baseApi';
 const storage = {
   getItem: (key: string) => {
     return Promise.resolve(localStorage.getItem(key));
@@ -40,14 +41,15 @@ const authPersistantConfig = {
 const rootReducer = combineReducers({
   auth: persistReducer(authPersistantConfig, authReducer),
   chat: chatReducer,
-  [authApi.reducerPath]: authApi.reducer,
-  [adminApi.reducerPath]: adminApi.reducer,
-  [otpApi.reducerPath]: otpApi.reducer,
-  [gigApi.reducerPath]: gigApi.reducer,
-  [homeApi.reducerPath]: homeApi.reducer,
-  [chatApi.reducerPath]: chatApi.reducer,
-  [searchApi.reducerPath]:searchApi.reducer,
-    [jobApi.reducerPath]: jobApi.reducer,
+  // [authApi.reducerPath]: authApi.reducer,
+  [baseApi.reducerPath]:baseApi.reducer
+  // [adminApi.reducerPath]: adminApi.reducer,
+  // [otpApi.reducerPath]: otpApi.reducer,
+  // [gigApi.reducerPath]: gigApi.reducer,
+  // [homeApi.reducerPath]: homeApi.reducer,
+  // [chatApi.reducerPath]: chatApi.reducer,
+  // [searchApi.reducerPath]:searchApi.reducer,
+  //   [jobApi.reducerPath]: jobApi.reducer,
 });
 
 export const store = configureStore({
@@ -58,14 +60,15 @@ export const store = configureStore({
         ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
       },
     })
-      .concat(authApi.middleware)
-      .concat(adminApi.middleware)
-      .concat(otpApi.middleware)
-      .concat(gigApi.middleware)
-      .concat(homeApi.middleware)
-      .concat(chatApi.middleware)
-      .concat(searchApi.middleware)
-      .concat(jobApi.middleware)
+    .concat(baseApi.middleware)
+      // .concat(authApi.middleware)
+      // .concat(adminApi.middleware)
+      // .concat(otpApi.middleware)
+      // .concat(gigApi.middleware)
+      // .concat(homeApi.middleware)
+      // .concat(chatApi.middleware)
+      // .concat(searchApi.middleware)
+      // .concat(jobApi.middleware)
       
 });
 

@@ -11,6 +11,9 @@ import chatRouter from './routes/chat.route';
 import searchRouter from './routes/search.route';
 import jobRouter from './routes/job.route';
 import proposalRouter from "./routes/proposal.route"
+import orderRouter from './routes/order.routes';
+import reviewRouter from './routes/review.route';
+import recommendationRouter from './routes/recommendation.routes'
 import { errorHandler } from "./middleware/error.middleware";
 const app = express();
 
@@ -28,6 +31,9 @@ app.use('/api/v1/chats',chatRouter);
 app.use('/api/v1/search',searchRouter);
 app.use('/api/v1/jobs',jobRouter);
 app.use('/api/v1/proposals',proposalRouter);
+app.use('/api/v1/orders',orderRouter);
+app.use('/api/v1/reviews',reviewRouter);
+app.use('/api/v1/recommendations',recommendationRouter);
 app.use(errorHandler);
 
 export {app};

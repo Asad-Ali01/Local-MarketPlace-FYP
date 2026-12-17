@@ -7,6 +7,7 @@ import GigInformation from './gigdetails/GigInformation';
 import LocationCard from './gigdetails/LocationCard';
 import ReviewsSection from './gigdetails/ReviewSection';
 import LocationSection from './gigdetails/map/LocationSection';
+import Reviews from '../order/Reviews';
 
 export default function ViewGigDetailsById() {
   const { gigId } = useParams();
@@ -41,7 +42,8 @@ export default function ViewGigDetailsById() {
           providerName={gig.provider.name}
           gigTitle={gig.title}
         />
-        <ReviewsSection />
+        {/* <ReviewsSection /> */}
+        <Reviews gigId={gigId}/>
       </div>
     </main>
   );

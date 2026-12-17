@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { Image } from "antd";
 import { Link } from "react-router";
+import { useAppSelector } from "@/hooks/useAppDispatchSelector";
 
 interface GigCardProps {
   gig: any;
@@ -17,6 +18,7 @@ interface GigCardProps {
 }
 
 function GigCard({ gig, index = 0 }: GigCardProps) {
+  const isAuthenticated = useAppSelector(state => state.auth.isAuthenticated)
   return (
     <motion.article
       initial={{ opacity: 0, y: 20 }}
@@ -136,7 +138,7 @@ function GigCard({ gig, index = 0 }: GigCardProps) {
           )}
 
           {/* Bottom row */}
-          <div className="mt-5 flex flex-col gap-3 border-t pt-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-5 flex flex-col gap-3 border-t pt-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
               <CheckCircle2 className="h-3.5 w-3.5 text-green-600" />
 
@@ -148,9 +150,9 @@ function GigCard({ gig, index = 0 }: GigCardProps) {
 
               <span>Available for work</span>
             </div>
-
+          
             <Link
-              to={`/gig/details/${gig._id}`}
+              to={isAuthenticated ? `/client/gig/details/${gig._id}` : `/gig/details/${gig._id}` }
               className="group/button inline-flex items-center justify-center gap-2 rounded-xl bg-purple-600 px-5 py-2.5 text-sm font-medium text-white transition-all hover:bg-purple-700 hover:shadow-md hover:shadow-purple-500/20"
             >
               View Gig

@@ -1,4 +1,5 @@
-import { Schema, model, Types, Document } from "mongoose";
+
+import { Schema, model, Types } from "mongoose";
 import { IJob } from "../types/job.types";
 
 const jobSchema = new Schema<IJob>(
@@ -28,7 +29,7 @@ const jobSchema = new Schema<IJob>(
 
     category: {
       type: Types.ObjectId,
-      ref:'Category',
+      ref: "Category",
       required: [true, "Job category is required"],
     },
 
@@ -46,10 +47,19 @@ const jobSchema = new Schema<IJob>(
         message: "At least one valid skill is required",
       },
     },
+
+    // Vector embedding generated using Gemini.
+    embeddings: {
+      type: [Number],
+      default: [],
+      select: false,
+    },
+
     applicationsCount: {
       type: Number,
       default: 0,
     },
+
     budgetType: {
       type: String,
       enum: ["fixed", "range"],

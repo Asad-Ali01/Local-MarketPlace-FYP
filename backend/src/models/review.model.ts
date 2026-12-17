@@ -1,44 +1,53 @@
-import mongoose,{mongo, Types} from "mongoose";
+import mongoose, { Schema, Types } from "mongoose";
 
-interface IReview extends Document{
-    user:mongoose.Types.ObjectId;
-    gig:mongoose.Types.ObjectId;
-    rating:number;
-    comment:string;
-    provider:Types.ObjectId
-    
+export interface IReview extends mongoose.Document {
+  order: Types.ObjectId;
+  client: Types.ObjectId;
+  provider: Types.ObjectId;
+  rating: number;
+  comment?: string;
+  gig?: Types.ObjectId;
 }
 
-const reviewSchema = new mongoose.Schema<IReview>({
-    user:{
-        type: Types.ObjectId,
-        ref:"User",
-        required:true
+const reviewSchema = new Schema<IReview>(
+  {
+    order: {
+      type: Schema.Types.ObjectId,
+      ref: "Order",
+      required: true,
     },
-    provider:{
-            type: Types.ObjectId,
-        ref:"User",
-        required:true
+    client: {
+      type: Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
     },
-    
-    gig:{
-        type:Types.ObjectId,
-        ref:"Provider",
-        required:true
-
+    gig: {
+      type: Schema.Types.ObjectId,
+      ref: "Gig",
     },
-    rating:{
-        type:Number,
-        required:true,
-        min:1,
-        max:5
-
+    provider: {
+      type: Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
     },
-    comment:{
-        type:String,
-        required:true
-    }
-})
+    rating: {
+      type: Number,
+      required: true,
+      min: 1,
+      max: 5,
+    },
 
+    comment: {
+      type: String,
+      trim: true,
+      maxlength: 1000,
+    },
+  },
+  { timestamps: true },
+);
+// One review per order
+reviewSchema.index({ order: 1 }, { unique: true });
+reviewSchema.index({ provider: 1, createdAt: -1 });
+const Review = mongoose.model<IReview>("Review", reviewSchema);
 
-export const Review = mongoose.model<IReview>("Review",reviewSchema);
+export default Review;

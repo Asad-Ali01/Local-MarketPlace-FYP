@@ -35,7 +35,7 @@ export default function CreateJob({
     setValue,
     handleSubmit,
     setError,
-
+    reset,
     formState: { errors },
   } = useForm<CreateJobFormInput, unknown, CreateJobFormValues>({
     resolver: zodResolver(createJobSchema),
@@ -79,14 +79,23 @@ export default function CreateJob({
 
   const budgetType = watch('budgetType');
   const budgetMin = watch('budgetMin');
+const handleFormSubmit = async (values: CreateJobFormValues) => {
+  try {
+    await onSubmit(values);
 
+    // Reset form after successful submission.
+    reset();
+  } catch (error) {
+    console.error('Failed to create job:', error);
+  }
+};
   return (
     <motion.div
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.25 }}
     >
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+      <form onSubmit={handleSubmit(handleFormSubmit)} className="space-y-6">
         <Card className="rounded-2xl">
           <CardHeader>
             <CardTitle>Project details</CardTitle>

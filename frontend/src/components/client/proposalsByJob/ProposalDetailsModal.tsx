@@ -13,17 +13,17 @@ const { Title, Text } = Typography;
 interface ProposalDetailsModalProps {
   proposal: IGetProposalByJobId | null;
   onClose: () => void;
-    onUpdateStatus?: (
-    proposalId: string,
-    status: "ACCEPTED" | "REJECTED"
-  ) => void;
+  onUpdateStatus?: (proposalId: string, status: 'ACCEPTED' | 'REJECTED') => void;
 }
 
-const ClientProposalDetailsModal = ({ proposal, onClose,onUpdateStatus }: ProposalDetailsModalProps) => {
+const ClientProposalDetailsModal = ({
+  proposal,
+  onClose,
+  onUpdateStatus,
+}: ProposalDetailsModalProps) => {
   if (!proposal) return null;
 
   const sanitizedCoverLetter = DOMPurify.sanitize(proposal.coverLetter);
- 
 
   return (
     <Modal
@@ -55,7 +55,11 @@ const ClientProposalDetailsModal = ({ proposal, onClose,onUpdateStatus }: Propos
             {
               key: 'duration',
               label: 'Estimated Duration',
-              children: proposal.estimatedDuration,
+              children: (
+                <Text strong>
+                  {proposal.estimatedDuration.value} {proposal.estimatedDuration.unit}
+                </Text>
+              ),
             },
             {
               key: 'budgetType',
@@ -85,7 +89,7 @@ const ClientProposalDetailsModal = ({ proposal, onClose,onUpdateStatus }: Propos
           <div className="flex justify-end gap-2 border-t pt-4">
             <Popconfirm
               title="Reject this proposal?"
-              onConfirm={() => onUpdateStatus?.(proposal._id,'REJECTED')}
+              onConfirm={() => onUpdateStatus?.(proposal._id, 'REJECTED')}
               okText="Reject"
               cancelText="Cancel"
             >
@@ -97,7 +101,7 @@ const ClientProposalDetailsModal = ({ proposal, onClose,onUpdateStatus }: Propos
 
             <Popconfirm
               title="Accept this proposal?"
-              onConfirm={() => onUpdateStatus?.(proposal._id,'ACCEPTED')}
+              onConfirm={() => onUpdateStatus?.(proposal._id, 'ACCEPTED')}
               okText="Accept"
               cancelText="Cancel"
             >

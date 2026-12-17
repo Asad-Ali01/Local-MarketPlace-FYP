@@ -1,11 +1,11 @@
+import { baseApi } from "@/api/baseApi";
 import { baseQueryWithReauth } from "@/api/baseQuery";
 import type { IGig } from "@/types/gig.types";
 import type { IGetSearchGigs } from "@/types/searchApi.types";
 import { createApi } from "@reduxjs/toolkit/query/react";
 
-export  const searchApi = createApi({
-    reducerPath:"searchApi",
-    baseQuery:baseQueryWithReauth,
+export  const searchApi = baseApi.injectEndpoints({
+
     endpoints:(builder) => ({
         searchServices:builder.query({
             query:(q) => ({

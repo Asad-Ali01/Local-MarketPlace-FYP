@@ -9,6 +9,7 @@ import RichTextDisplay from '@/components/shared/RickTextDisplay';
 
 interface ProposalCardProps {
   proposal: IGetAllMyProposal;
+  role:"client" | "provider"
 }
 
 const statusConfig: Record<string, { label: string; color: string }> = {
@@ -18,7 +19,7 @@ const statusConfig: Record<string, { label: string; color: string }> = {
   WITHDRAWN: { label: 'Withdrawn', color: 'default' },
 };
 
-const ProposalCard = ({ proposal }: ProposalCardProps) => {
+const ProposalCard = ({ proposal ,role}: ProposalCardProps) => {
   const [isWithdrawModalOpen, setIsWithdrawModalOpen] = useState(false);
   const [withDrawProposalApi, { isLoading }] = useWithdrawProposalMutation();
   const job = proposal.job;
@@ -38,7 +39,15 @@ const ProposalCard = ({ proposal }: ProposalCardProps) => {
   const proposalId = proposal._id;
   const handleViewDetails = () => {
     // Add navigation later
-    navigate(`/provider/proposals/${proposalId}`);
+    if(role == "provider")
+    {
+      navigate(`/provider/proposals/${proposalId}`);
+
+    }
+    else if(role == "client"){
+      navigate(`/client/proposals/${proposalId}`);
+
+    }
   };
 
   // Handle Withdraw Proposal

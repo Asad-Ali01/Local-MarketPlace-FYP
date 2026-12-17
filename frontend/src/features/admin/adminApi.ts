@@ -10,11 +10,10 @@ import type {
   ISubCategoryResponse,
 } from '../../types/admin.types';
 import type { ILoginUserRequest, ILoginUserResponse } from '../../types/auth.types';
+import { baseApi } from '@/api/baseApi';
 
-export const adminApi = createApi({
-  reducerPath: 'adminApi',
-  baseQuery: baseQueryWithReauth,
-  tagTypes: ['Users', 'Category', 'SubCategory'],
+export const adminApi = baseApi.injectEndpoints({
+  
   endpoints: (builder) => ({
     // Admin Login
     adminLoginApi: builder.mutation<ILoginUserResponse, ILoginUserRequest>({

@@ -23,7 +23,7 @@ function ProviderLayout() {
       url: '/provider/dashboard',
     },
     {
-      title: 'Gigs',
+      title: 'My Gigs',
       icon: ShoppingBag,
       url: '/provider/gigs',
     },

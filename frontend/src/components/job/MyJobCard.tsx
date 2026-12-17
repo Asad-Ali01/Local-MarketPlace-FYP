@@ -38,7 +38,7 @@ function formatDate(dateValue: string) {
 
 export default function MyJobCard({ job }: MyJobCardProps) {
   const navigate = useNavigate();
-  console.log("JOB: ",job)
+  console.log('JOB: ', job);
   const budget =
     job.budgetType === 'fixed'
       ? `PKR ${job.budgetMin.toLocaleString('en-PK')}`
@@ -125,6 +125,25 @@ export default function MyJobCard({ job }: MyJobCardProps) {
             </span>
           </Tooltip>
         </div>
+        <Tooltip
+          title={
+            job.status !== 'OPEN'
+              ? 'Recommendations are only available for open jobs.'
+              : 'Find services recommended for this job'
+          }
+        >
+          <span className="block w-full">
+            <Button
+              type="button"
+              variant="outline"
+              disabled={job.status !== 'OPEN'}
+              className="mt-2 w-full border-purple-200 bg-purple-50 text-purple-700 hover:bg-purple-100 hover:text-purple-800 disabled:cursor-not-allowed disabled:opacity-50"
+              onClick={() => navigate(`/client/job/${job._id}/recommendations`)}
+            >
+              Find Recommended Services
+            </Button>
+          </span>
+        </Tooltip>
       </div>
     </Card>
   );

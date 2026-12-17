@@ -1,3 +1,4 @@
+import { baseApi } from '@/api/baseApi';
 import { baseQueryWithReauth } from '@/api/baseQuery';
 import type {
   IConversation,
@@ -9,9 +10,9 @@ import type {
 } from '@/types/chat.types';
 import { createApi } from '@reduxjs/toolkit/query/react';
 
-export const chatApi = createApi({
-  reducerPath: 'chatApi',
-  baseQuery: baseQueryWithReauth,
+export const chatApi = baseApi.injectEndpoints({
+  // reducerPath: 'chatApi',
+  // baseQuery: baseQueryWithReauth,
   endpoints: (builder) => ({
     createConversationApi: builder.mutation<
       ICreateConversation,

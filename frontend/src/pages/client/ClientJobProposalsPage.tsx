@@ -46,7 +46,6 @@ const ClientJobProposalsPage = () => {
 
   const [selectedProposal, setSelectedProposal] = useState<IGetProposalByJobId | null>(null);
   
-  const [selectedProvider, setSelectedProvider] = useState<IJobProposal['provider'] | null>(null);
 
   // Statistics
   const stats = useMemo(

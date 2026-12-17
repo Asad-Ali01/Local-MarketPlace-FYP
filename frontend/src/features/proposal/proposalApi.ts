@@ -1,3 +1,4 @@
+import { baseApi } from '@/api/baseApi';
 import { jobApi } from '@/features/job/jobApi';
 
 import type { IApiResponse } from '@/types/job.types';
@@ -15,7 +16,7 @@ interface ISubmitProposalArgs {
   data: ICreateProposalRequest;
 }
 
-export const proposalApi = jobApi.injectEndpoints({
+export const proposalApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     // Submit a proposal
     submitProposal: builder.mutation<IApiResponse<IProposal>, ISubmitProposalArgs>({
@@ -29,9 +30,17 @@ export const proposalApi = jobApi.injectEndpoints({
     }),
 
     // Get all proposals submitted by the logged-in provider
-    getMyProposals: builder.query<IApiResponse<IGetAllMyProposal[]>, void>({
+    getMyProposalsProvider: builder.query<IApiResponse<IGetAllMyProposal[]>, void>({
       query: () => ({
-        url: '/proposals/mine',
+        url: '/proposals/my-proposals',
+        method: 'GET',
+      }),
+
+      providesTags: [{ type: 'Job', id: 'MY_PROPOSALS' }],
+    }),
+     getMyProposalsClient: builder.query<IApiResponse<IGetAllMyProposal[]>, void>({
+      query: () => ({
+        url: '/proposals/received-proposals',
         method: 'GET',
       }),
 
@@ -73,24 +82,16 @@ export const proposalApi = jobApi.injectEndpoints({
       }),
       invalidatesTags: ['Proposals', 'Job'],
     }),
-      getProviderProfile: builder.query<
-      IApiResponse<IProviderProfile>,
-      string
-    >({
-      query: (providerId) => ({
-        url: `/proposals/${providerId}/profile`,
-        method: "GET",
-      }),
-    }),
+     
   }),
 });
 
 export const {
   useSubmitProposalMutation,
-  useGetMyProposalsQuery,
+  useGetMyProposalsProviderQuery,
   useWithdrawProposalMutation,
   useGetSingleProposalQuery,
   useGetProposalsByJobQuery,
   useUpdateProposalStatusMutation,
-  useGetProviderProfileQuery
+  useGetMyProposalsClientQuery
 } = proposalApi;

@@ -10,9 +10,9 @@ export enum ProposalBudgetType {
   FIXED = "fixed",
   HOURLY = "hourly",
 }
-export interface IEstimatedDuration{
-  value:number;
-  unit:"days" | "weeks" | "months"
+export interface IEstimatedDuration {
+  value: number;
+  unit: "days" | "weeks" | "months";
 }
 export interface IProposal extends Document {
   job: Types.ObjectId;
@@ -24,8 +24,8 @@ export interface IProposal extends Document {
   status: ProposalStatus;
   createdAt: Date;
   updatedAt: Date;
-   gig?: Types.ObjectId | null;
-} 
+  gig?: Types.ObjectId | null;
+}
 
 const proposalSchema = new Schema<IProposal>(
   {
@@ -55,29 +55,28 @@ const proposalSchema = new Schema<IProposal>(
       min: 1,
     },
 
-   estimatedDuration: {
-  value: {
-    type: Number,
-    required: true,
-    min: 1,
-  },
-  unit: {
-    type: String,
-    enum: ["days", "weeks", "months"],
-    required: true,
-  },
-},
+    estimatedDuration: {
+      value: {
+        type: Number,
+        required: true,
+        min: 1,
+      },
+      unit: {
+        type: String,
+        enum: ["days", "weeks", "months"],
+        required: true,
+      },
+    },
     budgetType: {
       type: String,
       enum: Object.values(ProposalBudgetType),
-     required:true,
-
+      required: true,
     },
     gig: {
-  type: Schema.Types.ObjectId,
-  ref: "Gig",
-  default: null,
-},
+      type: Schema.Types.ObjectId,
+      ref: "Gig",
+      default: null,
+    },
     status: {
       type: String,
       enum: Object.values(ProposalStatus),

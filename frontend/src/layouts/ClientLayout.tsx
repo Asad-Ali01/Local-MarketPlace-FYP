@@ -4,7 +4,7 @@ import { useLogoutApiMutation } from '@/features/auth/authApi';
 import { useGetMyGigsApiQuery } from '@/features/gig/gigApi';
 import { useAppSelector } from '@/hooks/useAppDispatchSelector';
 import ProviderLandingPage from '@/pages/gig/ProviderLandingPage';
-import { BriefcaseBusinessIcon, LayoutDashboard, MessageCircleMoreIcon, ShoppingBag } from 'lucide-react';
+import { BriefcaseBusinessIcon, FileText, LayoutDashboard, MessageCircleMoreIcon, ShoppingBag, ShoppingBagIcon } from 'lucide-react';
 
 import { Navigate, Outlet, useLocation } from 'react-router';
 
@@ -37,7 +37,16 @@ function ClientLayout() {
       icon: ShoppingBag,
       url: '/client/categories',
     },
- 
+      {
+      title: 'My Orders',
+      icon: ShoppingBagIcon ,
+      url: '/client/orders',
+    },
+    {
+          title: 'Proposals',
+          icon: FileText ,
+          url: '/client/proposals',
+        },
   ];
 
   const isAuthenticated = useAppSelector((state) => state.auth.isAuthenticated);

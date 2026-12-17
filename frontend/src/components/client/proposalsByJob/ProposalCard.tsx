@@ -15,7 +15,7 @@ import RichTextDisplay from '@/components/shared/RickTextDisplay';
 import { useState } from 'react';
 import type { IGig } from '@/types/gig.types';
 import GigDetailByGigIdForProposalPage from '@/components/proposal/getMyProposals/GigDetailByGigIdForProposalPage';
-import ProviderProfileModal from '@/components/proposal/getMyProposals/providerProfile/ProviderProfileModal';
+import ProviderProfileModal from '@/components/providerProfile/ProviderProfileModal';
 
 interface ProposalCardProps {
   proposal: IGetProposalByJobId;

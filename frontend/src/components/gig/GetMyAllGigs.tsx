@@ -13,7 +13,7 @@ import { useDeleteGigMutation, useGetAllMyGigsQuery } from '@/features/gig/gigAp
 import { useNavigate } from 'react-router';
 import confirm from 'antd/es/modal/confirm';
 import toast from 'react-hot-toast';
-
+import { Sparkles } from 'lucide-react';
 const { Title, Text, Paragraph } = Typography;
 
 function GetMyAllGigs() {
@@ -193,6 +193,13 @@ function GetMyAllGigs() {
                         className="w-full sm:w-auto"
                       >
                         Delete
+                      </Button>
+                      <Button
+                        icon={<Sparkles size={16} />}
+                        onClick={() => navigate(`/provider/gig/${gig._id}/recommendations`)}
+                        className="w-full sm:w-auto"
+                      >
+                        Get Recommended Jobs
                       </Button>
                     </div>
                   </div>

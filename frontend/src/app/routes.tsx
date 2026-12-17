@@ -12,7 +12,7 @@ import AdminDashboardPage from '@/pages/admin/AdminDashboardPage';
 import AdminUserManagementPage from '@/pages/admin/AdminUserManagementPage';
 import AdminUserEditPage from '@/pages/admin/AdminUserEditPage';
 import AdminLayout from '@/layouts/AdminLayout';
-import ProviderGigPage from '@/pages/gig/ProviderGigPage';
+import ProviderGigPage from '@/pages/gig/ProviderCreateGigPage';
 import PageNotFound from '@/components/shared/PageNotFound';
 import OtpSendPage from '@/pages/otp/OtpSendPage';
 import OtpVerifyPage from '@/pages/otp/OtpVerifyPage';
@@ -25,7 +25,7 @@ import GetMyAllGigs from '@/components/gig/GetMyAllGigs';
 import { ErrorBoundary } from '@/components/shared/ErrorBoundary';
 import GigDetailsViewPage from '@/pages/gig/GigDetailsViewPage';
 import ClientLayout from '@/layouts/ClientLayout';
-import ClientDashboard from '@/components/client/ClientDashboard';
+import ClientDashboard from '@/pages/dashboard/ClientDashboardPage';
 import LoginReminder from '@/components/shared/LoginReminder';
 import GigListings from '@/components/gig/giglisting/GigListing';
 import HomeCategory from '@/components/home/HomeCategory';
@@ -41,6 +41,11 @@ import SubmitProposalPage from '@/pages/proposal/SubmitProposalPage';
 import ProviderProposalsPage from '@/pages/proposal/ProviderProposalsPage';
 import ProviderProposalDetailsPage from '@/pages/proposal/ProviderProposalDetailsPage';
 import ClientJobProposalsPage from '@/pages/client/ClientJobProposalsPage';
+import OrdersPage from '@/pages/order/OrderListPage';
+import OrderDetailsPage from '@/pages/order/OrderDetailsPage';
+import ClientAllProposalsPage from '@/pages/proposal/ClientProposalsPage';
+import JobRecommendations from '@/components/recommendation/JobRecommendations';
+import GigRecommendation from '@/components/recommendation/GigRecommendations';
 function AppRoutes() {
   return (
     <>
@@ -108,6 +113,8 @@ function AppRoutes() {
                 </ErrorBoundary>
               }
             />
+            <Route path="gig/:gigId/recommendations" element={<GigRecommendation/>} />
+
             <Route path="jobs/:jobId" element={<JobDetailspage />} />
             <Route path="jobs/:jobId/edit" element={<UpdateJobPage />} />
             <Route path="jobs/:jobId/proposal" element={<SubmitProposalPage />} />
@@ -121,15 +128,23 @@ function AppRoutes() {
               }
             />
             <Route path="proposals" element={<ProviderProposalsPage />} />
-            <Route path="proposals/:proposalId" element={<ProviderProposalDetailsPage />} />
+            <Route path="proposals/:proposalId" element={<ProviderProposalDetailsPage  role='provider'/>} />
+            <Route path="orders" element={<OrdersPage role="provider" />} />
+            <Route path="orders/:orderId" element={<OrderDetailsPage role="provider" />} />
           </Route>
 
           {/* CLient */}
           <Route path="client" element={<ClientLayout />}>
-            <Route index element={<ClientDashboard />} />
+            <Route path='dashboard' element={<ClientDashboard />} />
             <Route path="jobs" element={<MyJobsPage />} />
             <Route path="jobs/:jobId" element={<JobDetailspage />} />
             <Route path="jobs/:jobId/proposals" element={<ClientJobProposalsPage />} />
+            <Route path="orders" element={<OrdersPage role="client" />} />
+            <Route path="orders/:orderId" element={<OrderDetailsPage role="client" />} />
+            <Route path="proposals" element={<ClientAllProposalsPage />} />
+            <Route path="gig/details/:gigId" element={<GigDetailsViewPage />} />
+            <Route path="proposals/:proposalId" element={<ProviderProposalDetailsPage role='client'/>} />
+            <Route path="job/:jobId/recommendations" element={<JobRecommendations/>} />
 
             <Route path="messages">
               <Route

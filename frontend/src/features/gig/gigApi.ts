@@ -13,11 +13,12 @@ import type {
   IProviderDashboardTopCardResponse,
   IProviderGetAllGigsByCategoryResponse,
 } from '../../types/gig.types';
+import { baseApi } from '@/api/baseApi';
 
-export const gigApi = createApi({
-  reducerPath: 'gigApi',
-  baseQuery: baseQueryWithReauth,
-  tagTypes: ['gigs'],
+export const gigApi = baseApi.injectEndpoints({
+  // reducerPath: 'gigApi',
+  // baseQuery: baseQueryWithReauth,
+  // tagTypes: ['gigs'],
   endpoints: (builder) => ({
     getMyGigsApi: builder.query<IGetMyGigDetailsResponse, void>({
       query: () => ({

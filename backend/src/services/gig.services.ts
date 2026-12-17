@@ -5,8 +5,9 @@ import { createGigType, LocationType, updatedFields } from "../types/gig.types";
 import { SubCategory } from "../models/subCategory.model";
 import { Gig, IImage } from "../models/gig.model";
 import { Order } from "../models/order.model";
-import { Review } from "../models/review.model";
 import { Message } from "../models/message.model";
+import Review from "../models/review.model";
+import { generateEmbedding } from "../utils/embedding";
  const createGigService = async (
   data: createGigType,
   images: Express.Multer.File[],
@@ -102,7 +103,21 @@ if (avatar && avatar.length > 0) {
         "gig/avatar"
     );
 }
+  // Prepare text for semantic embedding
+const embeddingText = `
+  Gig Title: ${title}
+  Description: ${description}
+  Category: ${category}
+  Subcategory: ${subCategory}
+  Tags: ${parsedTags.join(", ")}
+`;
 
+// Generate embedding vector
+const embeddings = await generateEmbedding(embeddingText);
+
+if (embeddings.length === 0) {
+  throw new ApiError(500, "Failed to generate embeddings");
+}
   const gig = await Gig.create({
     avatar:avatarUpload,
     provider: userId,
@@ -114,7 +129,8 @@ if (avatar && avatar.length > 0) {
     category,
     subCategory,
     tags:parsedTags,
-    startingPrice:price
+    startingPrice:price,
+    embeddings:embeddings
   });
 
   return { gig };

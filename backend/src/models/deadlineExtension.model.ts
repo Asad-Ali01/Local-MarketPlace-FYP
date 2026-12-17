@@ -55,7 +55,8 @@ deadlineExtensionSchema.index(
     partialFilterExpression: { status: "pending" },
   }
 );
-export const DeadlineExtension = mongoose.model<IDeadlineExtension>(
+export const 
+ DeadlineExtension = mongoose.model<IDeadlineExtension>(
   "DeadlineExtension",
   deadlineExtensionSchema
 );

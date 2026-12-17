@@ -4,6 +4,7 @@ import { CreateJobInput, JobPaginationOptions, JobStatus, UpdateJobInput } from 
 import { buildCursorFilter, getPaginationLimit, getPaginationResult, parseCursor, validateObjectId } from "../utils/sharedUtil";
 import { ApiError } from "../utils/ApiError";
 import Proposal, { IProposal } from "../models/proposal.model";
+import { generateEmbedding } from "../utils/embedding";
 
 
 // Create a job for the authenticated client.
@@ -11,11 +12,30 @@ export const createJob = async (
   clientId: string,
   jobData: CreateJobInput,
 ) => {
-  validateObjectId(clientId, 'client ID');
+  validateObjectId(clientId, "client ID");
 
+  const { title, description, skills, category } = jobData;
+
+  // Prepare text for embedding generation.
+  const embeddingText = `
+    Title: ${title}
+    Description: ${description}
+    Skills: ${skills.join(", ")}
+    Category: ${category.toString()}
+  `;
+
+  // Generate Gemini embedding.
+  const embeddings = await generateEmbedding(embeddingText);
+
+  if (embeddings.length === 0) {
+    throw new ApiError(500, "Failed to generate job embedding");
+  }
+
+  // Save job with its embedding.
   const job = await Job.create({
     ...jobData,
     client: new Types.ObjectId(clientId),
+    embeddings: embeddings,
   });
 
   return job;

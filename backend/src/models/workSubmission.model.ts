@@ -1,13 +1,12 @@
 
 import mongoose, { Types, Document } from "mongoose";
 
-interface ISubmissionAttachment {
+export interface ISubmissionAttachment {
   url: string;
   public_id: string;
-  type: "image" | "document" | "video" | "archive";
+  type: "image" | "document" | "video";
   name: string;
 }
-
 interface ISubmissionLink {
   title: string;
   url: string;
@@ -38,12 +37,11 @@ const attachmentSchema = new mongoose.Schema<ISubmissionAttachment>(
     public_id: { type: String, required: true },
     type: {
       type: String,
-      enum: ["image", "document", "video", "archive"],
+      enum: ["image", "document", "video"],
       required: true,
     },
     name: { type: String, required: true },
   },
-  { _id: true }
 );
 
 const linkSchema = new mongoose.Schema<ISubmissionLink>(

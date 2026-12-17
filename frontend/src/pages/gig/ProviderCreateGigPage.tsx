@@ -1,6 +1,6 @@
 import CreateGigStepper from '../../components/gig/CreaterGigStepper';
 
-function ProviderGigPage() {
+function ProviderCreateGigPage() {
   return (
     <div>
       <CreateGigStepper />
@@ -8,4 +8,4 @@ function ProviderGigPage() {
   );
 }
 
-export default ProviderGigPage;
+export default ProviderCreateGigPage;

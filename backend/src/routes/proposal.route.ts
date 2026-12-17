@@ -3,16 +3,16 @@ import { Router } from "express";
 
 import {
   createProposalController,
-  getMyProposalsController,
   getSingleProposalController,
   withdrawProposalController,
   getProposalsByJobController,
   updateProposalStatusController,
-  getProviderProfileController,
+  getMyProposalsProviderController,
+  getMyProposalsClientController,
 } from "../controllers/proposal.controller";
 
 import { verifyJWT } from "../middleware/auth.middleware";
-import { authorrizeRoles } from "../middleware/role.middleware";
+import { authorizeRoles } from "../middleware/role.middleware";
 import { validate } from "../middleware/validate.middleware";
 import { createProposalSchema } from "../schema/proposal.schema";
 
@@ -22,24 +22,32 @@ const router = Router();
 router.post(
   "/:jobId",
   verifyJWT,
-  authorrizeRoles("provider"),
+  authorizeRoles("provider"),
   validate(createProposalSchema),
   createProposalController
 );
 
 // Provider: Get all my proposals
 router.get(
-  "/mine",
+  "/my-proposals",
   verifyJWT,
-  authorrizeRoles("provider"),
-  getMyProposalsController
+  authorizeRoles("provider"),
+  getMyProposalsProviderController
 );
 
+// Provider: Get recieved proposals
+router.get(
+  "/received-proposals",
+  verifyJWT,
+  authorizeRoles("client"),
+
+  getMyProposalsClientController
+);
 // Provider: Withdraw proposal
 router.patch(
   "/:proposalId/withdraw",
   verifyJWT,
-  authorrizeRoles("provider"),
+  authorizeRoles("provider"),
   withdrawProposalController
 );
 
@@ -47,7 +55,7 @@ router.patch(
 router.get(
   "/:proposalId",
   verifyJWT,
-  authorrizeRoles("provider"),
+  authorizeRoles("provider","client"),
   getSingleProposalController
 );
 
@@ -55,7 +63,7 @@ router.get(
 router.get(
   "/job/:jobId",
   verifyJWT,
-  authorrizeRoles("client"),
+  authorizeRoles("client"),
   getProposalsByJobController
 );
 
@@ -63,11 +71,8 @@ router.get(
 router.patch(
   "/:proposalId/status",
   verifyJWT,
-  authorrizeRoles("client"),
+  authorizeRoles("client"),
   updateProposalStatusController
 );
-router.get(
-  "/:providerId/profile",
-  getProviderProfileController
-);
+
 export default router;

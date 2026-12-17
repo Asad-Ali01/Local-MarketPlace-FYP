@@ -53,7 +53,7 @@ function LoginForm({ loginApi, mode }: LoginFormProps) {
       } else if (role === 'provider') {
         navigate('/provider/dashboard');
       } else if (role === 'client') {
-        navigate('/client');
+        navigate('/client/dashboard');
       }
 
       toast.success(res.message);

@@ -5,10 +5,10 @@ import type {
   IOtpVerifyRequest,
   IOtpVerifyResponse,
 } from '../../types/otp.types';
+import { baseApi } from '@/api/baseApi';
 
-export const otpApi = createApi({
-  reducerPath: 'otpApi',
-  baseQuery: baseQueryWithReauth,
+export const otpApi = baseApi.injectEndpoints({
+
   endpoints: (builder) => ({
     otpSendApi: builder.mutation<{ message: string }, { email: string | null | undefined }>({
       query: ({ email }) => ({

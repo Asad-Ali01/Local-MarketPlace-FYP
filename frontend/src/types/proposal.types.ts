@@ -1,5 +1,6 @@
 import type { IAvatar, IGig, IProvider } from './gig.types';
 import type { IJob } from './job.types';
+import type { IProviderProfileStats } from './profile.types';
 
 export interface ICreateProposalRequest {
   gigId:string | null;
@@ -83,15 +84,16 @@ export type ProposalSort = 'NEWEST' | 'OLDEST' | 'LOWEST_BUDGET' | 'HIGHEST_BUDG
 export type ProposalFilter = 'ALL' | ProposalStatus;
 
 
+
+
 export interface IProviderProfile {
   _id: string;
   name: string;
   avatar: IAvatar;
   createdAt: string;
   gigs: IGig[];
+  stats: IProviderProfileStats;
 }
-
-
 export interface IJobInfo {
   _id: string;
   title: string;

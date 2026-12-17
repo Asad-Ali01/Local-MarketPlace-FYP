@@ -1,10 +1,11 @@
 import { createApi } from '@reduxjs/toolkit/query/react';
 import { baseQueryWithReauth } from '../../api/baseQuery';
 import type { ILoginUserRequest, ILoginUserResponse, IResetPassword } from '../../types/auth.types';
+import { baseApi } from '@/api/baseApi';
 
-export const authApi = createApi({
-  reducerPath: 'authApi',
-  baseQuery: baseQueryWithReauth,
+export const authApi = baseApi.injectEndpoints({
+  // reducerPath: 'authApi',
+  // baseQuery: baseQueryWithReauth,
   endpoints: (builder) => ({
     // Register User Api
     registerUserApi: builder.mutation<{ message: string }, FormData>({

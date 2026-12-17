@@ -9,7 +9,8 @@ type QueryLikeState = {
 const EXCLUDED_QUERY_ENDPOINTS = [
   'providerDashboardTopCard',
   'getLocationSuggestions',
-  'getAllGigsByCategory'
+  'getAllGigsByCategory',
+
   // future dashboard widgets can go here:
   // "providerRevenueChart",
   // "providerRecentOrders",
@@ -33,27 +34,12 @@ function hasPendingRequest(
 }
 
 export const GlobalLoader = () => {
-  const authQueries = useAppSelector((state) => state.authApi.queries);
-  const authMutations = useAppSelector((state) => state.authApi.mutations);
-
-  const gigQueries = useAppSelector((state) => state.gigApi.queries);
-  const gigMutations = useAppSelector((state) => state.gigApi.mutations);
-
-  const otpQueries = useAppSelector((state) => state.otpApi.queries);
-  const otpMutations = useAppSelector((state) => state.otpApi.mutations);
-
-  const adminQueries = useAppSelector((state) => state.adminApi.queries);
-  const adminMutations = useAppSelector((state) => state.adminApi.mutations);
+  const apiQueries = useAppSelector((state) => state.api.queries);
+  const apiMutations = useAppSelector((state) => state.api.mutations);
 
   const isFetching =
-    hasPendingRequest(authQueries) ||
-    hasPendingRequest(authMutations) ||
-    hasPendingRequest(gigQueries, EXCLUDED_QUERY_ENDPOINTS) ||
-    hasPendingRequest(gigMutations, EXCLUDED_MUTATION_ENDPOINTS) ||
-    hasPendingRequest(otpQueries) ||
-    hasPendingRequest(otpMutations) ||
-    hasPendingRequest(adminQueries) ||
-    hasPendingRequest(adminMutations);
+  hasPendingRequest(apiQueries, EXCLUDED_QUERY_ENDPOINTS) ||
+  hasPendingRequest(apiMutations, EXCLUDED_MUTATION_ENDPOINTS);
 
   if (!isFetching) return null;
 
