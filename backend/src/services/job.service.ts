@@ -1,7 +1,7 @@
 import { Types } from "mongoose";
 import { Job } from "../models/job.model";
 import { CreateJobInput, JobPaginationOptions, JobStatus, UpdateJobInput } from "../types/job.types";
-import { buildCursorFilter, getPaginationLimit, getPaginationResult, parseCursor, validateObjectId } from "../utils/sharedUtil";
+import { buildCursorFilter, getPaginationLimit, getPaginationResult, decodeCursor, validateObjectId } from "../utils/sharedUtil";
 import { ApiError } from "../utils/ApiError";
 import Proposal, { IProposal } from "../models/proposal.model";
 import { generateEmbedding } from "../utils/embedding";
@@ -49,7 +49,7 @@ export const getMyJobs = async (
   validateObjectId(clientId, 'client ID');
 
   const limit = getPaginationLimit(options.limit);
-  const cursor = parseCursor(options.cursor);
+  const cursor = decodeCursor(options.cursor);
 
   const filter: Record<string, unknown> = {
     client: new Types.ObjectId(clientId),
@@ -71,7 +71,7 @@ export const getOpenJobs = async (
   options: JobPaginationOptions = {},
 ) => {
   const limit = getPaginationLimit(options.limit);
-  const cursor = parseCursor(options.cursor);
+  const cursor = decodeCursor(options.cursor);
 
   const filter: Record<string, any> = {
     status: "OPEN",

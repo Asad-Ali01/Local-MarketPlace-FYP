@@ -5,7 +5,7 @@ import { User } from "../models/user.model";
 import { Gig } from "../models/gig.model";
 import { ApiError } from "../utils/ApiError";
 import { buffer } from "node:stream/consumers";
-import { buildCursorFilter, getPaginationLimit, getPaginationResult, parseCursor } from "../utils/sharedUtil";
+import { buildCursorFilter, getPaginationLimit, getPaginationResult, decodeCursor } from "../utils/sharedUtil";
 
 interface IGetMessageParams {
   userId: string;
@@ -122,7 +122,7 @@ const getMessagesByConversationService = async ({
   cursor,
 }: IGetMessageParams) => {
   const safeLimit = getPaginationLimit(limit);
-  const decodedCursor = parseCursor(cursor);
+  const decodedCursor = decodeCursor(cursor);
 
   const filter: Record<string, any> = {
     conversation: conversationId,

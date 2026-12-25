@@ -1,5 +1,14 @@
+
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, MapPin, MessageCircle, Send } from 'lucide-react';
+import {
+  Mail,
+  MapPin,
+  MessageCircle,
+  Send,
+  CheckCircle2,
+} from 'lucide-react';
+import { Spin } from 'antd';
 
 import {
   Card,
@@ -8,6 +17,12 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 
+import {
+  Alert,
+  AlertDescription,
+  AlertTitle,
+} from '@/components/ui/alert';
+
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -15,16 +30,22 @@ import { Label } from '@/components/ui/label';
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
-import toast from 'react-hot-toast';
 
 import {
-  contactSchema,
-  type contactSchemaType,
+  createContactSchema,
+  type CreateContactInput,
 } from '../../schemas/contactSchema';
 
+import { useCreateContactMutation } from '@/features/contact/contactApi';
+
 function ContactSection() {
-  const form = useForm<contactSchemaType>({
-    resolver: zodResolver(contactSchema),
+  const [createContactApi] = useCreateContactMutation();
+
+  const [successMessage, setSuccessMessage] = useState('');
+  const [apiError, setApiError] = useState('');
+
+  const form = useForm<CreateContactInput>({
+    resolver: zodResolver(createContactSchema),
     defaultValues: {
       name: '',
       email: '',
@@ -33,18 +54,72 @@ function ContactSection() {
     },
   });
 
-  const handleContact = async (data: contactSchemaType) => {
-    try {
-      console.log(data);
+  const {
+    register,
+    handleSubmit,
+    reset,
+    setError,
+    formState: { errors, isSubmitting },
+  } = form;
 
-      // Replace with API call later
-      await new Promise((resolve) => setTimeout(resolve, 1000));
+  const handleContact = async (data: CreateContactInput) => {
+  setApiError('');
+  setSuccessMessage('');
 
-      toast.success('Message sent successfully!');
-      form.reset();
-    } catch {
-      toast.error('Something went wrong. Please try again.');
-    }
+  try {
+    await createContactApi(data).unwrap();
+
+    setSuccessMessage(
+      "Your message has been sent successfully. We'll get back to you soon!"
+    );
+
+    reset();
+  } catch (error: unknown) {
+  const apiError = error as {
+    data?: {
+      message?: string;
+      errors?: {
+        path: (string | number)[];
+        message: string;
+      }[];
+    };
+  };
+
+  const backendErrors = apiError.data?.errors;
+
+  if (backendErrors?.length) {
+    const validFields = [
+      "name",
+      "email",
+      "subject",
+      "message",
+    ] as const;
+
+    backendErrors.forEach(({ path, message }) => {
+      const field = path[0];
+
+      if (
+        typeof field === "string" &&
+        validFields.includes(field as (typeof validFields)[number])
+      ) {
+        setError(field as (typeof validFields)[number], {
+          type: "server",
+          message,
+        });
+      }
+    });
+  } else {
+    setApiError(
+      apiError.data?.message ||
+        "Something went wrong. Please try again."
+    );
+  }
+}
+};
+
+  const handleFormChange = () => {
+    if (apiError) setApiError('');
+    if (successMessage) setSuccessMessage('');
   };
 
   return (
@@ -53,7 +128,7 @@ function ContactSection() {
       aria-labelledby="contact-heading"
       className="relative overflow-hidden bg-muted/30 px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
     >
-      {/* Same background decoration as About */}
+      {/* Background decoration */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
@@ -115,16 +190,14 @@ function ContactSection() {
             <address className="mt-8 not-italic">
               <ul className="space-y-4">
                 <li>
-                  <Card className="rounded-2xl border bg-background shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                  <Card className="rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
                     <CardContent className="flex gap-4 p-5">
                       <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-purple-100 text-purple-600 dark:bg-purple-900/30">
                         <Mail className="h-5 w-5" />
                       </div>
 
                       <div>
-                        <h4 className="font-semibold">
-                          Email
-                        </h4>
+                        <h4 className="font-semibold">Email</h4>
 
                         <a
                           href="mailto:support@localmarketplace.com"
@@ -138,16 +211,14 @@ function ContactSection() {
                 </li>
 
                 <li>
-                  <Card className="rounded-2xl border bg-background shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                  <Card className="rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
                     <CardContent className="flex gap-4 p-5">
                       <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-purple-100 text-purple-600 dark:bg-purple-900/30">
                         <MapPin className="h-5 w-5" />
                       </div>
 
                       <div>
-                        <h4 className="font-semibold">
-                          Local Services
-                        </h4>
+                        <h4 className="font-semibold">Local Services</h4>
 
                         <p className="mt-1 text-sm text-muted-foreground">
                           Discover professionals near your location.
@@ -158,7 +229,7 @@ function ContactSection() {
                 </li>
 
                 <li>
-                  <Card className="rounded-2xl border bg-background shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                  <Card className="rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
                     <CardContent className="flex gap-4 p-5">
                       <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-purple-100 text-purple-600 dark:bg-purple-900/30">
                         <MessageCircle className="h-5 w-5" />
@@ -180,14 +251,14 @@ function ContactSection() {
             </address>
           </motion.aside>
 
-          {/* Form */}
+          {/* Contact Form */}
           <motion.div
             initial={{ opacity: 0, x: 25 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.6 }}
           >
-            <Card className="rounded-2xl border bg-background shadow-sm">
+            <Card className="rounded-2xl shadow-sm">
               <CardHeader>
                 <CardTitle className="text-xl">
                   Send us a message
@@ -200,52 +271,85 @@ function ContactSection() {
 
               <CardContent>
                 <form
-                  onSubmit={form.handleSubmit(handleContact)}
+                  onSubmit={handleSubmit(handleContact)}
+                  onChange={handleFormChange}
                   className="space-y-5"
                 >
                   <fieldset
-                    disabled={form.formState.isSubmitting}
-                    className="space-y-5"
+                    disabled={isSubmitting}
+                    className="space-y-5 disabled:opacity-80"
                   >
-                    <legend className="sr-only">
-                      Contact form
-                    </legend>
+                    <legend className="sr-only">Contact form</legend>
+
+                    {/* Success Message */}
+                    {successMessage && (
+                      <Alert className="border-green-500/30 bg-green-500/5 text-green-700 dark:text-green-400">
+                        <CheckCircle2 className="h-4 w-4" />
+
+                        <AlertTitle>Message sent successfully!</AlertTitle>
+
+                        <AlertDescription className="text-green-700/80 dark:text-green-400/80">
+                          {successMessage}
+                        </AlertDescription>
+                      </Alert>
+                    )}
+
+                    {/* API Error */}
+                    {apiError && (
+                      <Alert variant="destructive">
+                        <AlertTitle>Unable to send message</AlertTitle>
+
+                        <AlertDescription>
+                          {apiError}
+                        </AlertDescription>
+                      </Alert>
+                    )}
 
                     {/* Name + Email */}
                     <div className="grid gap-5 sm:grid-cols-2">
                       <div className="space-y-2">
-                        <Label htmlFor="contact-name">
-                          Name
-                        </Label>
+                        <Label htmlFor="contact-name">Name</Label>
 
                         <Input
                           id="contact-name"
                           placeholder="Your name"
-                          {...form.register('name')}
+                          aria-invalid={!!errors.name}
+                          aria-describedby={
+                            errors.name ? 'contact-name-error' : undefined
+                          }
+                          {...register('name')}
                         />
 
-                        {form.formState.errors.name && (
-                          <p className="text-sm text-destructive">
-                            {form.formState.errors.name.message}
+                        {errors.name && (
+                          <p
+                            id="contact-name-error"
+                            className="text-sm text-destructive"
+                          >
+                            {errors.name.message}
                           </p>
                         )}
                       </div>
 
                       <div className="space-y-2">
-                        <Label htmlFor="contact-email">
-                          Email
-                        </Label>
+                        <Label htmlFor="contact-email">Email</Label>
 
                         <Input
                           id="contact-email"
                           type="email"
                           placeholder="you@example.com"
-                          {...form.register('email')}
+                          aria-invalid={!!errors.email}
+                          aria-describedby={
+                            errors.email ? 'contact-email-error' : undefined
+                          }
+                          {...register('email')}
                         />
 
-                        {form.formState.errors.email && (
-                          <p className="text-sm text-destructive">
-                            {form.formState.errors.email.message}
+                        {errors.email && (
+                          <p
+                            id="contact-email-error"
+                            className="text-sm text-destructive"
+                          >
+                            {errors.email.message}
                           </p>
                         )}
                       </div>
@@ -253,54 +357,74 @@ function ContactSection() {
 
                     {/* Subject */}
                     <div className="space-y-2">
-                      <Label htmlFor="contact-subject">
-                        Subject
-                      </Label>
+                      <Label htmlFor="contact-subject">Subject</Label>
 
                       <Input
                         id="contact-subject"
                         placeholder="What can we help you with?"
-                        {...form.register('subject')}
+                        aria-invalid={!!errors.subject}
+                        aria-describedby={
+                          errors.subject
+                            ? 'contact-subject-error'
+                            : undefined
+                        }
+                        {...register('subject')}
                       />
 
-                      {form.formState.errors.subject && (
-                        <p className="text-sm text-destructive">
-                          {form.formState.errors.subject.message}
+                      {errors.subject && (
+                        <p
+                          id="contact-subject-error"
+                          className="text-sm text-destructive"
+                        >
+                          {errors.subject.message}
                         </p>
                       )}
                     </div>
 
                     {/* Message */}
                     <div className="space-y-2">
-                      <Label htmlFor="contact-message">
-                        Message
-                      </Label>
+                      <Label htmlFor="contact-message">Message</Label>
 
                       <Textarea
                         id="contact-message"
                         rows={6}
                         placeholder="Write your message..."
                         className="resize-none"
-                        {...form.register('message')}
+                        aria-invalid={!!errors.message}
+                        aria-describedby={
+                          errors.message
+                            ? 'contact-message-error'
+                            : undefined
+                        }
+                        {...register('message')}
                       />
 
-                      {form.formState.errors.message && (
-                        <p className="text-sm text-destructive">
-                          {form.formState.errors.message.message}
+                      {errors.message && (
+                        <p
+                          id="contact-message-error"
+                          className="text-sm text-destructive"
+                        >
+                          {errors.message.message}
                         </p>
                       )}
                     </div>
 
+                    {/* Submit */}
                     <Button
                       type="submit"
-                      className="gap-2"
+                      className="w-full gap-2 sm:w-auto"
+                      disabled={isSubmitting}
                     >
-                      {form.formState.isSubmitting
-                        ? 'Sending...'
-                        : 'Send Message'}
-
-                      {!form.formState.isSubmitting && (
-                        <Send className="h-4 w-4" />
+                      {isSubmitting ? (
+                        <>
+                          <Spin size="small" />
+                          Sending...
+                        </>
+                      ) : (
+                        <>
+                          Send Message
+                          <Send className="h-4 w-4" />
+                        </>
                       )}
                     </Button>
                   </fieldset>

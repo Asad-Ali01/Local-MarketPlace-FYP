@@ -20,7 +20,7 @@ export const getPaginationLimit = (limit?: number): number => {
   return Math.min(limit, 50);
 };
 
-export const parseCursor = (cursor?: string): CursorData | null => {
+export const decodeCursor = (cursor?: string): CursorData | null => {
   if (cursor === undefined) return null;
 
   try {
@@ -70,17 +70,16 @@ export const getPaginationResult = <
   const hasMore = documents.length > limit;
   const results = documents.slice(0, limit);
   const lastDocument = results[results.length - 1];
-  const nextCursor =  hasMore && lastDocument
-        ? encodeCursor({
-            createdAt: lastDocument.createdAt.toISOString(),
-            _id: lastDocument._id.toString(),
-          })
-        : null
- 
+  const nextCursor = hasMore && lastDocument
+    ? encodeCursor({
+      createdAt: lastDocument.createdAt.toISOString(),
+      _id: lastDocument._id.toString(),
+    })
+    : null
+
   return {
     results,
     hasMore,
     nextCursor
-     
   };
 };

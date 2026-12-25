@@ -9,7 +9,7 @@ export const baseApi = createApi({
   baseQuery: baseQueryWithReauth,
 
   tagTypes: [
-   'Users', 'Category', 'SubCategory','gigs','Job', 'Proposals','Order','WorkSubmission','Review'
+   'Users', 'Category', 'SubCategory','gigs','Job', 'Proposals','Order','WorkSubmission','Review','Contact'
   ],
 
   endpoints: () => ({}),

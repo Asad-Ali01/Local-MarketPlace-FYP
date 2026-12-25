@@ -14,6 +14,7 @@ import proposalRouter from "./routes/proposal.route"
 import orderRouter from './routes/order.routes';
 import reviewRouter from './routes/review.route';
 import recommendationRouter from './routes/recommendation.routes'
+import contactRouter from './routes/contact.routes'
 import { errorHandler } from "./middleware/error.middleware";
 const app = express();
 
@@ -34,6 +35,8 @@ app.use('/api/v1/proposals',proposalRouter);
 app.use('/api/v1/orders',orderRouter);
 app.use('/api/v1/reviews',reviewRouter);
 app.use('/api/v1/recommendations',recommendationRouter);
+app.use('/api/v1/contact',contactRouter);
+
 app.use(errorHandler);
 
 export {app};
