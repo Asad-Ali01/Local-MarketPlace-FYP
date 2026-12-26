@@ -269,14 +269,7 @@ export const initializeWebSocket = (server: Server) => {
             break;
           // Mark read messages
           case "MARK_MESSAGES_READ":
-            console.log(
-              "MARK_MESSAGE_READ: ",
-              conversationId,
-              " currentUser: ",
-              currentUserId,
-              " RecieverID: ",
-              receiverId,
-            );
+            
             // update isRead to true if current user read the messages
             const updatedRead = await Message.updateMany(
               {

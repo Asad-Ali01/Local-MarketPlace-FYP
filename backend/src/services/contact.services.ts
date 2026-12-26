@@ -60,6 +60,7 @@ export const updateContactStatusService = async (
   contactId: string,
   data: UpdateContactStatusInput
 ) => {
+  
   const contact = await Contact.findByIdAndUpdate(
     contactId,
     { status: data.status },

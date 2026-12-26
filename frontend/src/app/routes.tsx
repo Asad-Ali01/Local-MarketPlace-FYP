@@ -46,6 +46,7 @@ import OrderDetailsPage from '@/pages/order/OrderDetailsPage';
 import ClientAllProposalsPage from '@/pages/proposal/ClientProposalsPage';
 import JobRecommendations from '@/components/recommendation/JobRecommendations';
 import GigRecommendation from '@/components/recommendation/GigRecommendations';
+import ContactInquiriesPage from '@/pages/contact/ContactInquiriesPage';
 function AppRoutes() {
   return (
     <>
@@ -96,6 +97,7 @@ function AppRoutes() {
             <Route path="user-management" element={<AdminUserManagementPage />} />
             <Route path="edit-user/:userId" element={<AdminUserEditPage />} />
             <Route path="categories" element={<CategoryManagement />} />
+            <Route path="contact-inquiries" element={<ContactInquiriesPage />} />
           </Route>
           {/* Provider  */}
           <Route path="provider" element={<ProviderLayout />}>

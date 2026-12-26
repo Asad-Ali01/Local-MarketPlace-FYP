@@ -1,5 +1,6 @@
 import { useAppSelector } from '@/hooks/useAppDispatchSelector';
 import { Loader2 } from 'lucide-react';
+import { useEffect } from 'react';
 
 type QueryLikeState = {
   endpointName?: string;
@@ -40,7 +41,13 @@ export const GlobalLoader = () => {
   const isFetching =
   hasPendingRequest(apiQueries, EXCLUDED_QUERY_ENDPOINTS) ||
   hasPendingRequest(apiMutations, EXCLUDED_MUTATION_ENDPOINTS);
+  useEffect(() => {
+  document.body.style.overflow = isFetching ? "hidden" : "";
 
+  return () => {
+    document.body.style.overflow = "";
+  };
+}, [isFetching]);
   if (!isFetching) return null;
 
   return (

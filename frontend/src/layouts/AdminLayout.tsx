@@ -2,7 +2,7 @@ import { Outlet, useNavigate } from 'react-router';
 import { SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
 import { useAppSelector } from '@/hooks/useAppDispatchSelector';
 import { useEffect } from 'react';
-import { LayoutDashboard, Package, Users } from 'lucide-react';
+import { Contact, LayoutDashboard, Package, Users } from 'lucide-react';
 import { useLogoutApiMutation } from '@/features/auth/authApi';
 import GlobalSidebar from '@/components/shared/GlobalSidebar';
 
@@ -26,6 +26,11 @@ function AdminLayout() {
       icon: Package,
       url: '/admin/categories',
     },
+    {
+      title:'Contact Inquiries',
+      icon:Contact,
+      url:'/admin/contact-inquiries'
+    }
   ];
   useEffect(() => {
     if (!isAdmin) {

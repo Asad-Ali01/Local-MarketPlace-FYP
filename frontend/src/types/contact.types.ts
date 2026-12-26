@@ -1,5 +1,9 @@
 export type ContactStatus = "PENDING" | "IN_PROGRESS" | "RESOLVED";
-
+export const ContactStatus = {
+  PENDING:"PENDING",
+  IN_PROGRESS:"IN_PROGRESS",
+  RESOLVED:"RESOLVED"
+} as const
 export interface IContact {
   _id: string;
   name: string;
@@ -26,10 +30,22 @@ export interface IContactPaginationResponse {
 
 export interface IContactQueryParams {
   limit?: number;
-  cursor?: string;
+  // cursor?: string;
 }
 
 export interface IUpdateContactStatusRequest {
   contactId: string;
   status: ContactStatus;
 }
+
+export type ContactSortOption =
+  | "newest"
+  | "oldest"
+  | "name-asc"
+  | "name-desc";
+
+export type ContactStatusFilter =
+  | "ALL"
+  | "PENDING"
+  | "IN_PROGRESS"
+  | "RESOLVED";
