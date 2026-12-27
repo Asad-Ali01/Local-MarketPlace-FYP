@@ -1,5 +1,6 @@
 import type { ClientMessage } from '@/types/websocket.types';
 import { refreshAccessToken } from '../authService';
+import { websocketURL } from '@/config/env';
 
 let socket: WebSocket | null = null;
 let reconnectTimer: ReturnType<typeof setTimeout> | null = null;
@@ -18,7 +19,7 @@ export const connectWebSocket = (): WebSocket => {
     console.log('Connecting');
     return socket;
   }
-  socket = new WebSocket('ws://localhost:3000');
+  socket = new WebSocket(websocketURL);
 
   socket.onopen = () => {
     if (reconnectTimer) {
