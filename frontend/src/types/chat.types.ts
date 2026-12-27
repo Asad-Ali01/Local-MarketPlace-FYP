@@ -1,4 +1,4 @@
-import type { IAvatar, IGig, IProvider } from './gig.types';
+import type { IAvatar} from './gig.types';
 export interface IConversationMember {
   user: {
     _id: string;

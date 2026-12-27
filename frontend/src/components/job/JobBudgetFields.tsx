@@ -2,7 +2,7 @@
 import { Controller, type Control, type FieldErrors, type UseFormRegister, type UseFormSetValue } from 'react-hook-form';
 import { DatePicker, InputNumber, Radio } from 'antd';
 import dayjs from 'dayjs';
-import type { CreateJobFormInput, CreateJobFormValues } from '@/schemas/jobSchema';
+import type { CreateJobFormInput } from '@/schemas/jobSchema';
 
 
 interface Props {
@@ -16,7 +16,7 @@ interface Props {
 
 export default function JobBudgetFields({
   control,
-  register,
+
   setValue,
   errors,
   budgetType,

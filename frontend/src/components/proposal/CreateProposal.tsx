@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
-import { z } from 'zod';
+
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   BriefcaseBusiness,
-  Clock3,
   DollarSign,
   FileText,
   Loader2,
@@ -17,8 +16,7 @@ import { InputNumber, message } from 'antd';
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
+
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
 import { createProposalSchema, type CreateProposalInput } from '@/schemas/proposal.schema';
@@ -39,7 +37,7 @@ const SubmitProposalForm = ({ jobId }: SubmitProposalFormProps) => {
   const [success, setSuccess] = useState(false);
   const gigs = data?.data;
   const {
-    register,
+
     handleSubmit: handleFormSubmit,
     reset,
     setError,

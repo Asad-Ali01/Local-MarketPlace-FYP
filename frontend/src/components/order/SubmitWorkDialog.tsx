@@ -28,7 +28,6 @@ import {
 
 import type {
   ISubmissionLink,
-  IWorkSubmission,
 } from "@/types/order.types";
 
 import {
@@ -80,7 +79,6 @@ const getMaxFileSize = (type: AttachmentType) => {
 const MAX_FILES = 5;
 
 const WorkSubmissionForm = ({
-  orderId,
   open,
   onClose,
   onSuccess,
@@ -89,7 +87,7 @@ const WorkSubmissionForm = ({
 
   const [fileList, setFileList] = useState<UploadFile[]>([]);
 console.log("OPnme: ",open)
-  const [createWorkSubmission, { isLoading }] =
+  const [_createWorkSubmission, { isLoading }] =
     useCreateWorkSubmissionMutation();
 
   // Validate individual files
@@ -204,10 +202,6 @@ console.log("OPnme: ",open)
         }
       });
 
-      const response = await createWorkSubmission({
-        orderId,
-        formData,
-      }).unwrap();
 
       message.success("Work submitted successfully!");
 

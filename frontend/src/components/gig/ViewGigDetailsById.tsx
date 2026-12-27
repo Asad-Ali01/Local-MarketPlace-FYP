@@ -5,7 +5,6 @@ import GigGallery from './gigdetails/GigGallery';
 import AboutGig from './gigdetails/AboutGig';
 import GigInformation from './gigdetails/GigInformation';
 import LocationCard from './gigdetails/LocationCard';
-import ReviewsSection from './gigdetails/ReviewSection';
 import LocationSection from './gigdetails/map/LocationSection';
 import Reviews from '../order/Reviews';
 

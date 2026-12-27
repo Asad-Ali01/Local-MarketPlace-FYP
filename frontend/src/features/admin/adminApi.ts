@@ -1,5 +1,4 @@
-import { createApi } from '@reduxjs/toolkit/query/react';
-import { baseQueryWithReauth } from '../../api/baseQuery';
+
 import type {
   IAdminAllUsersResponse,
   IAdminStatsResponse,
@@ -62,7 +61,7 @@ export const adminApi = baseApi.injectEndpoints({
         url: `/admin/users/${id}`,
         method: 'DELETE',
       }),
-      invalidatesTags: (result, error, arg) => [
+      invalidatesTags: (_result, _error, arg) => [
         { type: 'Users', id: 'LIST' },
         { type: 'Users', id: arg.id },
       ],
@@ -81,7 +80,7 @@ export const adminApi = baseApi.injectEndpoints({
         body: data,
       }),
 
-      invalidatesTags: (result, error, arg) => [
+      invalidatesTags: (_result, _error, arg) => [
         { type: 'Users', id: arg.id },
         { type: 'Users', id: 'LIST' },
       ],

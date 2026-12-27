@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { Controller, useFormContext } from 'react-hook-form';
 import type { ProviderGigSchemaInputType } from '../../../schemas/gig';
 import { Field, FieldLabel } from '@/components/ui/field';

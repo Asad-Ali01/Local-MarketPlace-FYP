@@ -1,6 +1,5 @@
 import {
   chatApi,
-  useGetAllMessagesByConversationIdQuery,
   useGetMessagesByConversationInfiniteQuery,
 } from '@/features/chat/chatApi';
 
@@ -12,9 +11,7 @@ import type { IMessage } from '@/types/chat.types';
 import { sendWebSocketMessage, subscribeToWebSocket } from '@/services/websocket/websocket';
 import { useAppDispatch, useAppSelector } from '@/hooks/useAppDispatchSelector';
 import { clearUnreadCount } from '@/features/chat/chatSlice';
-import { current } from '@reduxjs/toolkit';
-import { Spin } from 'antd';
-import { Loader, Loader2 } from 'lucide-react';
+import {  Loader2 } from 'lucide-react';
 
 interface MessageListProps {
   conversationId?: string;
@@ -24,10 +21,8 @@ interface MessageListProps {
 
 function MessageList({ conversationId, receiverName }: MessageListProps) {
   const dispatch = useAppDispatch();
-  // const { data } = useGetAllMessagesByConversationIdQuery(conversationId!, {
-  //   skip: !conversationId,
-  // });
-  const { currentData, fetchNextPage, isFetchingNextPage, isLoading, hasNextPage } =
+
+  const { currentData, fetchNextPage, isFetchingNextPage, hasNextPage } =
     useGetMessagesByConversationInfiniteQuery(
       {
         conversationId: conversationId!,

@@ -9,15 +9,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
-import {
-  AlertDialog,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
+
 
 import { Button } from "@/components/ui/button";
 
@@ -40,7 +32,6 @@ import type { IContact } from "@/types/contact.types";
 import { formatContactDate } from "@/utils/contact.utils";
 
 import { useUpdateContactStatus } from "@/hooks/useUpdateContactStatus";
-import { useDeleteContact } from "@/hooks/useDeleteContact";
 
 interface ContactInquiryDetailsProps {
   contact: IContact | null;

@@ -1,5 +1,4 @@
-import { baseQueryWithReauth } from '@/api/baseQuery';
-import { createApi } from '@reduxjs/toolkit/query/react';
+
 import type {
   ICreateGigResponse,
   IGetAllMyGigsResponse,
@@ -9,16 +8,14 @@ import type {
 
   IGetLocationSuggestionsResponse,
   IGetMyGigDetailsResponse,
-  IGig,
+
   IProviderDashboardTopCardResponse,
   IProviderGetAllGigsByCategoryResponse,
 } from '../../types/gig.types';
 import { baseApi } from '@/api/baseApi';
 
 export const gigApi = baseApi.injectEndpoints({
-  // reducerPath: 'gigApi',
-  // baseQuery: baseQueryWithReauth,
-  // tagTypes: ['gigs'],
+
   endpoints: (builder) => ({
     getMyGigsApi: builder.query<IGetMyGigDetailsResponse, void>({
       query: () => ({

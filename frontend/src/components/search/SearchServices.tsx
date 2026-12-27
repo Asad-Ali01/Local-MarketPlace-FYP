@@ -1,7 +1,7 @@
 import { useNavigate, useSearchParams } from "react-router";
 import GigList from "../gig/giglisting/GigList";
 import { ArrowRight, SearchX } from "lucide-react";
-import { useGetSearchGigsWithCursorQuery, useSearchServicesQuery } from "@/features/search/searchApi";
+import { useGetSearchGigsWithCursorQuery } from "@/features/search/searchApi";
 import { useEffect, useRef, useState } from "react";
 import type { ICursor } from "@/types/searchApi.types";
 import type { IGig } from "@/types/gig.types";

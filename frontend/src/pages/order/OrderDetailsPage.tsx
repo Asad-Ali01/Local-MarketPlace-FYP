@@ -1,9 +1,9 @@
 import AcceptDeliveryDialog from '@/components/order/AcceptDeliveryDialog';
-import ClientOrderActions from '@/components/order/ClientOrderActions';
+
 import DeadlineExtensionDialog from '@/components/order/DeadlineExtensionDialog';
 import DeadlineExtensionHistory from '@/components/order/DeadlineExtensionHistory';
 import DeadlineExtensionResponseDialog from '@/components/order/DeadlineExtensionResponseDialog';
-import LeaveReviewDialog from '@/components/order/LeaveReviewDialog';
+
 import OrderInformation from '@/components/order/OrderInformation';
 import OrderParticipant from '@/components/order/OrderParticipant';
 import OrderReview from '@/components/order/OrderReview';
@@ -18,10 +18,10 @@ import {
   useRequestRevisionMutation,
   useRespondToDeadlineExtensionMutation,
 } from '@/features/order/orderApi';
-import type { IDeadlineExtension, IWorkSubmission } from '@/types/order.types';
-import { Button } from 'antd';
+import type { IDeadlineExtension } from '@/types/order.types';
+
 import { CheckCircle2, XCircle } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import toast from 'react-hot-toast';
 import { useParams } from 'react-router';
 
@@ -43,16 +43,15 @@ const OrderDetailsPage = ({ role }: OrderDetailsPageProps) => {
   const [createDeadlineExtension, { isLoading }] = useCreateDeadlineExtensionMutation();
   const [isDeadlineExtensionModalOpen, setIsDeadlineExtensionModalOpen] = useState(false);
   const [isRevisionDialogOpen, setIsRevisionDialogOpen] = useState(false);
-  const [isReviewDialogOpen, setIsReviewDialogOpen] = useState(false);
-  const [isExtensionResponseDialogOpen, setIsExtensionResponseDialogOpen] = useState(false);
+
   const [acceptDelivery, { isLoading: isAcceptingDelivery }] = useAcceptDeliveryMutation();
-  const [respondToDeadlineExtension, { isLoading: isRespondingToExtension }] =
+  const [_respondToDeadlineExtension, { isLoading: isRespondingToExtension }] =
     useRespondToDeadlineExtensionMutation();
   const [requestRevision, { isLoading: isRequestingRevision }] = useRequestRevisionMutation();
   const [isExtensionDialogOpen, setIsExtensionDialogOpen] = useState(false);
 
   const [selectedExtension, setSelectedExtension] = useState<IDeadlineExtension | null>(null);
-  const [selectedSubmission, setSelectedSubmission] = useState<IWorkSubmission | null>(null);
+  // const [selectedSubmission, setSelectedSubmission] = useState<IWorkSubmission | null>(null);
   const [selectedSubmissionNumber, setSelectedSubmissionNumber] = useState<number | null>(null);
 
   const [isAcceptDialogOpen, setIsAcceptDialogOpen] = useState(false);
@@ -96,21 +95,21 @@ const OrderDetailsPage = ({ role }: OrderDetailsPageProps) => {
     }
   };
 
-  const handleRespondToExtension = async (extensionId: string, status: 'approved' | 'rejected') => {
-    try {
-      if (!orderId) return;
+  // const handleRespondToExtension = async (extensionId: string, status: 'approved' | 'rejected') => {
+  //   try {
+  //     if (!orderId) return;
 
-      await respondToDeadlineExtension({
-        orderId,
-        extensionId,
-        data: { status },
-      }).unwrap();
+  //     await respondToDeadlineExtension({
+  //       orderId,
+  //       extensionId,
+  //       data: { status },
+  //     }).unwrap();
 
-      toast.success(`Deadline extension ${status} successfully`);
-    } catch (error) {
-      toast.error('Failed to respond to deadline extension');
-    }
-  };
+  //     toast.success(`Deadline extension ${status} successfully`);
+  //   } catch (error) {
+  //     toast.error('Failed to respond to deadline extension');
+  //   }
+  // };
 
   const handleConfirmAcceptDelivery = async () => {
     try {
@@ -121,7 +120,7 @@ const OrderDetailsPage = ({ role }: OrderDetailsPageProps) => {
       toast.success('Delivery accepted successfully');
 
       setIsAcceptDialogOpen(false);
-      setSelectedSubmission(null);
+      // setSelectedSubmission(null);
 
       refetchOrder();
     } catch (error) {
@@ -140,9 +139,7 @@ const OrderDetailsPage = ({ role }: OrderDetailsPageProps) => {
       )}
       {data?.data.submissions && order && (
         <SubmissionHistory
-          // setIsRevisionDialogOpen={}
           submissions={data?.data.submissions}
-          // setSelectedSubmissionNumber={setSelectedSubmissionNumber}
           orderStatus={order.status}
           hasPendingDeadlineExtension={hasPendingDeadlineExtension}
           isSubmitting={isAcceptingDelivery || isRequestingRevision}
@@ -242,7 +239,7 @@ const OrderDetailsPage = ({ role }: OrderDetailsPageProps) => {
           open={isAcceptDialogOpen}
           onClose={() => {
             setIsAcceptDialogOpen(false);
-            setSelectedSubmission(null);
+            // setSelectedSubmission(null);
           }}
           onConfirm={handleConfirmAcceptDelivery}
           isLoading={isAcceptingDelivery}

@@ -1,7 +1,10 @@
 
-import ProviderGigCard from "@/components/proposal/getMyProposals/providerProfile/ProviderGigCard";
-import ProviderProfileHeader from "@/components/proposal/getMyProposals/providerProfile/ProviderProfileHeader";
-import { useGetProviderProfileQuery } from "@/features/proposal/proposalApi";
+// import ProviderGigCard from "@/components/proposal/getMyProposals/providerProfile/ProviderGigCard";
+// import ProviderProfileHeader from "@/components/proposal/getMyProposals/providerProfile/ProviderProfileHeader";
+// import { useGetProviderProfileQuery } from "@/features/proposal/proposalApi";
+import ProviderInfo from "@/components/client/proposalsByJob/ProviderInfo";
+import ProviderGigCard from "@/components/providerProfile/ProviderGigCard";
+import { useGetProviderProfileQuery } from "@/features/user/profileApi";
 import { Alert, Col, Empty, Row, Spin, Typography } from "antd";
 import { useParams } from "react-router";
 
@@ -57,7 +60,7 @@ const ProviderProfilePage = () => {
       <div className="mx-auto max-w-6xl space-y-8">
 
         {/* Provider information */}
-        <ProviderProfileHeader provider={provider} />
+        <ProviderInfo provider={provider} />
 
         {/* Published gigs */}
         <section>

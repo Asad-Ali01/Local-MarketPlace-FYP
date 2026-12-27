@@ -1,6 +1,6 @@
 import { useOtpSendApiMutation, useOtpVerifyApiMutation } from '@/features/otp/otpApi';
 import { Button, Input, type InputRef } from 'antd';
-import React, { useRef } from 'react';
+import  { useRef } from 'react';
 import toast from 'react-hot-toast';
 import { useLocation, useNavigate } from 'react-router';
 
@@ -10,7 +10,7 @@ function OtpVerify() {
   const navigate = useNavigate();
   const email = location.state?.email;
   const [otpVerify] = useOtpVerifyApiMutation();
-  const [otpApi, { isLoading }] = useOtpSendApiMutation();
+  const [otpApi] = useOtpSendApiMutation();
   const handleOtpSend = async () => {
     try {
       const res = await otpApi({ email }).unwrap();

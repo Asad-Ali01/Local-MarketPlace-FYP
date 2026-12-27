@@ -5,7 +5,6 @@ import { Input, Select } from 'antd';
 import type { CreateJobFormInput, CreateJobFormValues } from '@/schemas/jobSchema';
 import RichTextEditor from '../shared/RickTextEditor';
 
-const { TextArea } = Input;
 
 interface Props {
   control: Control<CreateJobFormInput>;

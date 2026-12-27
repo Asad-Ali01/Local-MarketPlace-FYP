@@ -9,10 +9,7 @@ import type { IProviderDashboardOrder } from '@/types/dashboard.types';
 import type { OrderStatus } from '@/types/order.types';
 import { formatDate } from '@/utils/proposal.utils';
 import {
-  Alert,
   Empty,
-  Skeleton,
-  Statistic,
   Table,
   Tag,
   Tooltip,

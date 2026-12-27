@@ -5,7 +5,6 @@ import {
   CalendarDays,
   Clock3,
   Hash,
-  Wallet,
   UserRound,
 } from "lucide-react";
 

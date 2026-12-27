@@ -4,7 +4,7 @@ import type { IGig } from "@/types/gig.types";
 import {
   Card,
   Image,
-  Rate,
+
   Tag,
   Typography,
   Space,

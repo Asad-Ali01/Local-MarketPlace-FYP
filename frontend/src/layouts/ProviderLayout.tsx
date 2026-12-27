@@ -4,7 +4,7 @@ import { useLogoutApiMutation } from '@/features/auth/authApi';
 import { useGetMyGigsApiQuery } from '@/features/gig/gigApi';
 import { useAppSelector } from '@/hooks/useAppDispatchSelector';
 import ProviderLandingPage from '@/pages/gig/ProviderLandingPage';
-import { BriefcaseBusiness, FileText, LayoutDashboard, ListOrderedIcon, MessageCircleMoreIcon, ShoppingBag, ShoppingBagIcon } from 'lucide-react';
+import { BriefcaseBusiness, FileText, LayoutDashboard, MessageCircleMoreIcon, ShoppingBag, ShoppingBagIcon } from 'lucide-react';
 
 import { Navigate, Outlet, useLocation } from 'react-router';
 

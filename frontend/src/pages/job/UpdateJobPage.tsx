@@ -1,11 +1,11 @@
 
-import { Alert, Card, Skeleton, message } from 'antd';
+import { Alert, Card, Skeleton } from 'antd';
 
 import { Button } from '@/components/ui/button';
 import { useGetJobByIdApiQuery } from '@/features/job/jobApi';
 import { useNavigate, useParams } from 'react-router';
 import UpdateJobForm from '@/components/job/UpdatejobForm';
-import type { ServerValidationError } from '@/types/job.types';
+
 
 
 export default function UpdateJobPage() {

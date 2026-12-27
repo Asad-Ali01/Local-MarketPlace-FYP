@@ -1,6 +1,5 @@
 import './App.css';
 import AppRoutes from './app/routes';
-import AppProvider from './app/provider';
 import ScrollToTop from './components/shared/ScrollToTop';
 import { useEffect } from 'react';
 import {
@@ -16,7 +15,6 @@ import {
   userOffline,
   userOnline,
 } from './features/chat/chatSlice';
-import { useNavigate } from 'react-router';
 function App() {
   const isAuthenticated = useAppSelector((state) => state.auth.isAuthenticated);
   const dispatch = useAppDispatch();
@@ -33,6 +31,7 @@ function App() {
             break;
           case 'INCREMENT_UNREAD_COUNT':
             dispatch(incrementUnreadCount(incoming.payload));
+            break;
           case 'USER_ONLINE':
             console.log('USERONLINE: ', incoming.payload.userId);
             dispatch(userOnline(incoming.payload.userId));

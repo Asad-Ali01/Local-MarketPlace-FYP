@@ -1,9 +1,9 @@
 import GlobalSidebar from '@/components/shared/GlobalSidebar';
 import { SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
 import { useLogoutApiMutation } from '@/features/auth/authApi';
-import { useGetMyGigsApiQuery } from '@/features/gig/gigApi';
+
 import { useAppSelector } from '@/hooks/useAppDispatchSelector';
-import ProviderLandingPage from '@/pages/gig/ProviderLandingPage';
+
 import { BriefcaseBusinessIcon, FileText, LayoutDashboard, MessageCircleMoreIcon, ShoppingBag, ShoppingBagIcon } from 'lucide-react';
 
 import { Navigate, Outlet, useLocation } from 'react-router';

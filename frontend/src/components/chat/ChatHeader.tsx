@@ -2,8 +2,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useAppSelector } from '@/hooks/useAppDispatchSelector';
 import type { IConversationMember, IConversation, INewConversation } from '@/types/chat.types';
 import { ArrowLeft } from 'lucide-react';
-import { useEffect, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router';
+import {  useNavigate } from 'react-router';
 interface ChatHeaderProps {
   conversation?: IConversation;
   currentUserId?: string;

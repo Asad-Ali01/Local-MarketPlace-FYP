@@ -2,8 +2,6 @@
 import {
   Card,
   CardContent,
-  CardHeader,
-  CardTitle,
 } from "@/components/ui/card";
 import { Statistic } from "antd";
 interface StatCardProps {

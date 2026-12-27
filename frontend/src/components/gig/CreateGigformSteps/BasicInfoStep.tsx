@@ -9,13 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
 
-type LocationSuggestion = {
-  id: string;
-  displayName: string;
-  latitude: number;
-  longitude: number;
-  city: string;
-};
+
 function BasicInfoStep() {
   const form = useFormContext<ProviderGigSchemaInputType>();
   const location = form.watch('location');

@@ -6,7 +6,7 @@ import {
   Avatar,
   Button,
   Card,
-  Empty,
+
   Input,
   Rate,
   Skeleton,
@@ -14,7 +14,7 @@ import {
   Typography,
   message,
 } from "antd";
-import { StarFilled, UserOutlined } from "@ant-design/icons";
+import { UserOutlined } from "@ant-design/icons";
 import { useCreateReviewMutation, useGetOrderReviewsQuery } from "@/features/review/reviewApi";
 
 

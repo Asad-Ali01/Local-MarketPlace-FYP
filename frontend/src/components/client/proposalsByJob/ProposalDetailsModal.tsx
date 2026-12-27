@@ -1,12 +1,12 @@
 import DOMPurify from 'dompurify';
-import { Avatar, Modal, Tag, Typography, Space, Descriptions, Popconfirm, message } from 'antd';
+import { Modal, Tag, Typography, Space, Descriptions, Popconfirm } from 'antd';
 import { Check, X } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import ProviderInfo from './ProviderInfo';
 import type { IGetProposalByJobId } from '@/types/proposal.types';
 import { formatStatus, getStatusColor } from '@/utils/proposal.utils';
-import { useUpdateProposalStatusMutation } from '@/features/proposal/proposalApi';
+
 
 const { Title, Text } = Typography;
 

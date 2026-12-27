@@ -1,19 +1,17 @@
-import { Avatar, Card, Modal, Space, Tag, Tooltip } from 'antd';
-import { CalendarDays, Clock3, Eye, MapPin, Star, UserRound, Wallet, X, Check } from 'lucide-react';
+import { Avatar, Card, Modal,  Tag, Tooltip } from 'antd';
+import { CalendarDays, Clock3, Eye, UserRound, Wallet, X, Check } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 
 import {
   formatDate,
   formatStatus,
-  getCoverLetterPreview,
   getInitials,
   getStatusColor,
 } from '@/utils/proposal.utils';
-import type { IGetAllProposalsByJobId, IGetProposalByJobId } from '@/types/proposal.types';
+import type {IGetProposalByJobId } from '@/types/proposal.types';
 import RichTextDisplay from '@/components/shared/RickTextDisplay';
 import { useState } from 'react';
-import type { IGig } from '@/types/gig.types';
 import GigDetailByGigIdForProposalPage from '@/components/proposal/getMyProposals/GigDetailByGigIdForProposalPage';
 import ProviderProfileModal from '@/components/providerProfile/ProviderProfileModal';
 

@@ -1,56 +1,83 @@
-import { Route, Routes } from 'react-router';
-import { lazy, Suspense } from 'react';
-const HomePage = lazy(() => import('../pages/home/HomePage'));
-const MainLayout = lazy(() => import('../layouts/MainLayout'));
-import { Spin } from 'antd';
-import RegisterPage from '../pages/auth/RegisterPage';
-import { GlobalLoader } from '@/components/shared/GlobalLoader';
-import LoginPage from '@/pages/auth/LoginPage';
-import AdminLoginPage from '@/pages/admin/AdminLoginPage';
-import UnAuthorizedPage from '@/components/shared/UnAuthorizedPage';
-import AdminDashboardPage from '@/pages/admin/AdminDashboardPage';
-import AdminUserManagementPage from '@/pages/admin/AdminUserManagementPage';
-import AdminUserEditPage from '@/pages/admin/AdminUserEditPage';
-import AdminLayout from '@/layouts/AdminLayout';
-import ProviderGigPage from '@/pages/gig/ProviderCreateGigPage';
-import PageNotFound from '@/components/shared/PageNotFound';
-import OtpSendPage from '@/pages/otp/OtpSendPage';
-import OtpVerifyPage from '@/pages/otp/OtpVerifyPage';
-import OtpResetPasswordPage from '@/pages/otp/OtpResetPasswordPage';
-import ProviderLayout from '@/layouts/ProviderLayout';
-import ProviderLandingPage from '@/pages/gig/ProviderLandingPage';
-import ProviderDashboardPage from '@/pages/gig/ProviderDashboardPage';
-import CategoryManagement from '@/pages/admin/CategoryManagement';
-import GetMyAllGigs from '@/components/gig/GetMyAllGigs';
-import { ErrorBoundary } from '@/components/shared/ErrorBoundary';
-import GigDetailsViewPage from '@/pages/gig/GigDetailsViewPage';
-import ClientLayout from '@/layouts/ClientLayout';
-import ClientDashboard from '@/pages/dashboard/ClientDashboardPage';
-import LoginReminder from '@/components/shared/LoginReminder';
-import GigListings from '@/components/gig/giglisting/GigListing';
-import HomeCategory from '@/components/home/HomeCategory';
-import ChatPage from '@/pages/chat/ChatPage';
-import GigListingPage from '@/pages/providerlisting/providerListingPage';
-import SearchServices from '@/components/search/SearchServices';
-import CreateJobPage from '@/pages/job/CreatejobPage';
-import OpenJobsPage from '@/pages/job/OpenJobsPage';
-import JobDetailspage from '@/pages/job/JobDetailspage';
-import UpdateJobPage from '@/pages/job/UpdateJobPage';
-import MyJobsPage from '@/pages/job/MyJobsPage';
-import SubmitProposalPage from '@/pages/proposal/SubmitProposalPage';
-import ProviderProposalsPage from '@/pages/proposal/ProviderProposalsPage';
-import ProviderProposalDetailsPage from '@/pages/proposal/ProviderProposalDetailsPage';
-import ClientJobProposalsPage from '@/pages/client/ClientJobProposalsPage';
-import OrdersPage from '@/pages/order/OrderListPage';
-import OrderDetailsPage from '@/pages/order/OrderDetailsPage';
-import ClientAllProposalsPage from '@/pages/proposal/ClientProposalsPage';
-import JobRecommendations from '@/components/recommendation/JobRecommendations';
-import GigRecommendation from '@/components/recommendation/GigRecommendations';
-import ContactInquiriesPage from '@/pages/contact/ContactInquiriesPage';
+
+import { Route, Routes } from "react-router";
+import { lazy, Suspense } from "react";
+import { Spin } from "antd";
+
+// Shared components: normal imports
+import { GlobalLoader } from "@/components/shared/GlobalLoader";
+import { ErrorBoundary } from "@/components/shared/ErrorBoundary";
+import PageNotFound from "@/components/shared/PageNotFound";
+import LoginReminder from "@/components/shared/LoginReminder";
+
+// Layouts: lazy imports
+const MainLayout = lazy(() => import("@/layouts/MainLayout"));
+const AdminLayout = lazy(() => import("@/layouts/AdminLayout"));
+const ProviderLayout = lazy(() => import("@/layouts/ProviderLayout"));
+const ClientLayout = lazy(() => import("@/layouts/ClientLayout"));
+
+// Home and authentication pages
+const HomePage = lazy(() => import("@/pages/home/HomePage"));
+const RegisterPage = lazy(() => import("@/pages/auth/RegisterPage"));
+const LoginPage = lazy(() => import("@/pages/auth/LoginPage"));
+const UnAuthorizedPage = lazy(() => import("@/components/shared/UnAuthorizedPage"));
+
+// Admin pages
+const AdminLoginPage = lazy(() => import("@/pages/admin/AdminLoginPage"));
+const AdminDashboardPage = lazy(() => import("@/pages/admin/AdminDashboardPage"));
+const AdminUserManagementPage = lazy(() => import("@/pages/admin/AdminUserManagementPage"));
+const AdminUserEditPage = lazy(() => import("@/pages/admin/AdminUserEditPage"));
+const CategoryManagement = lazy(() => import("@/pages/admin/CategoryManagement"));
+const ContactInquiriesPage = lazy(() => import("@/pages/contact/ContactInquiriesPage"));
+
+// OTP pages
+const OtpSendPage = lazy(() => import("@/pages/otp/OtpSendPage"));
+const OtpVerifyPage = lazy(() => import("@/pages/otp/OtpVerifyPage"));
+const OtpResetPasswordPage = lazy(() => import("@/pages/otp/OtpResetPasswordPage"));
+
+// Gig pages and components
+const ProviderGigPage = lazy(() => import("@/pages/gig/ProviderCreateGigPage"));
+const ProviderLandingPage = lazy(() => import("@/pages/gig/ProviderLandingPage"));
+const ProviderDashboardPage = lazy(() => import("@/pages/gig/ProviderDashboardPage"));
+const GetMyAllGigs = lazy(() => import("@/components/gig/GetMyAllGigs"));
+const GigDetailsViewPage = lazy(() => import("@/pages/gig/GigDetailsViewPage"));
+const GigListings = lazy(() => import("@/components/gig/giglisting/GigListing"));
+const GigListingPage = lazy(() => import("@/pages/providerlisting/providerListingPage"));
+const SearchServices = lazy(() => import("@/components/search/SearchServices"));
+const HomeCategory = lazy(() => import("@/components/home/HomeCategory"));
+
+// Client pages
+const ClientDashboard = lazy(() => import("@/pages/dashboard/ClientDashboardPage"));
+
+// Chat
+const ChatPage = lazy(() => import("@/pages/chat/ChatPage"));
+
+// Job pages
+const CreateJobPage = lazy(() => import("@/pages/job/CreatejobPage"));
+const OpenJobsPage = lazy(() => import("@/pages/job/OpenJobsPage"));
+const JobDetailspage = lazy(() => import("@/pages/job/JobDetailspage"));
+const UpdateJobPage = lazy(() => import("@/pages/job/UpdateJobPage"));
+const MyJobsPage = lazy(() => import("@/pages/job/MyJobsPage"));
+
+// Proposal pages
+const SubmitProposalPage = lazy(() => import("@/pages/proposal/SubmitProposalPage"));
+const ProviderProposalsPage = lazy(() => import("@/pages/proposal/ProviderProposalsPage"));
+const ProviderProposalDetailsPage = lazy(() => import("@/pages/proposal/ProviderProposalDetailsPage"));
+const ClientJobProposalsPage = lazy(() => import("@/pages/client/ClientJobProposalsPage"));
+const ClientAllProposalsPage = lazy(() => import("@/pages/proposal/ClientProposalsPage"));
+
+// Orders
+const OrdersPage = lazy(() => import("@/pages/order/OrderListPage"));
+const OrderDetailsPage = lazy(() => import("@/pages/order/OrderDetailsPage"));
+
+// Recommendations
+const JobRecommendations = lazy(() => import("@/components/recommendation/JobRecommendations"));
+const GigRecommendation = lazy(() => import("@/components/recommendation/GigRecommendations"));
+
 function AppRoutes() {
   return (
     <>
       <GlobalLoader />
+
       <Suspense
         fallback={
           <div className="h-screen grid place-items-center">
@@ -60,6 +87,8 @@ function AppRoutes() {
       >
         <Routes>
           <Route path="*" element={<PageNotFound />} />
+
+          {/* Public routes */}
           <Route element={<MainLayout />}>
             <Route path="/" element={<HomePage />} />
             <Route path="register" element={<RegisterPage />} />
@@ -70,27 +99,29 @@ function AppRoutes() {
             <Route path="otp/verify" element={<OtpVerifyPage />} />
             <Route path="gig/details/:gigId" element={<GigDetailsViewPage />} />
             <Route path="otp/reset-password" element={<OtpResetPasswordPage />} />
+
             <Route
               path="giglistings/:slug"
               element={
                 <ErrorBoundary fallback={<div className="h-80">Gig Listing failed</div>}>
-                  <GigListingPage />{' '}
+                  <GigListingPage />
                 </ErrorBoundary>
               }
             />
+
             <Route
               path="search"
               element={
                 <ErrorBoundary fallback={<div className="h-80">Gig Listing failed</div>}>
-                  <SearchServices />{' '}
+                  <SearchServices />
                 </ErrorBoundary>
               }
             />
+
             <Route path="login/reminder" element={<LoginReminder />} />
           </Route>
 
-          {/* ADMIN ROUTES */}
-          {/* Admin protected routes */}
+          {/* Admin routes */}
           <Route path="admin" element={<AdminLayout />}>
             <Route path="login" element={<AdminLoginPage />} />
             <Route path="dashboard" element={<AdminDashboardPage />} />
@@ -99,14 +130,16 @@ function AppRoutes() {
             <Route path="categories" element={<CategoryManagement />} />
             <Route path="contact-inquiries" element={<ContactInquiriesPage />} />
           </Route>
-          {/* Provider  */}
+
+          {/* Provider routes */}
           <Route path="provider" element={<ProviderLayout />}>
             <Route index element={<ProviderLandingPage />} />
-
             <Route path="dashboard" element={<ProviderDashboardPage />} />
             <Route path="create-gig" element={<ProviderGigPage />} />
             <Route path="gigs" element={<GetMyAllGigs />} />
+
             <Route path="gig/details/:gigId" element={<GigDetailsViewPage />} />
+
             <Route
               path="messages/:conversationId?"
               element={
@@ -115,7 +148,8 @@ function AppRoutes() {
                 </ErrorBoundary>
               }
             />
-            <Route path="gig/:gigId/recommendations" element={<GigRecommendation/>} />
+
+            <Route path="gig/:gigId/recommendations" element={<GigRecommendation />} />
 
             <Route path="jobs/:jobId" element={<JobDetailspage />} />
             <Route path="jobs/:jobId/edit" element={<UpdateJobPage />} />
@@ -129,15 +163,19 @@ function AppRoutes() {
                 </ErrorBoundary>
               }
             />
+
             <Route path="proposals" element={<ProviderProposalsPage />} />
-            <Route path="proposals/:proposalId" element={<ProviderProposalDetailsPage  role='provider'/>} />
+            <Route
+              path="proposals/:proposalId"
+              element={<ProviderProposalDetailsPage role="provider" />}
+            />
             <Route path="orders" element={<OrdersPage role="provider" />} />
             <Route path="orders/:orderId" element={<OrderDetailsPage role="provider" />} />
           </Route>
 
-          {/* CLient */}
+          {/* Client routes */}
           <Route path="client" element={<ClientLayout />}>
-            <Route path='dashboard' element={<ClientDashboard />} />
+            <Route path="dashboard" element={<ClientDashboard />} />
             <Route path="jobs" element={<MyJobsPage />} />
             <Route path="jobs/:jobId" element={<JobDetailspage />} />
             <Route path="jobs/:jobId/proposals" element={<ClientJobProposalsPage />} />
@@ -145,8 +183,13 @@ function AppRoutes() {
             <Route path="orders/:orderId" element={<OrderDetailsPage role="client" />} />
             <Route path="proposals" element={<ClientAllProposalsPage />} />
             <Route path="gig/details/:gigId" element={<GigDetailsViewPage />} />
-            <Route path="proposals/:proposalId" element={<ProviderProposalDetailsPage role='client'/>} />
-            <Route path="job/:jobId/recommendations" element={<JobRecommendations/>} />
+
+            <Route
+              path="proposals/:proposalId"
+              element={<ProviderProposalDetailsPage role="client" />}
+            />
+
+            <Route path="job/:jobId/recommendations" element={<JobRecommendations />} />
 
             <Route path="messages">
               <Route
@@ -176,6 +219,7 @@ function AppRoutes() {
                 }
               />
             </Route>
+
             <Route path="categories" element={<HomeCategory isClientLogin={true} />} />
             <Route path="jobs/create" element={<CreateJobPage />} />
             <Route path="jobs/update/:jobId" element={<UpdateJobPage />} />
@@ -184,7 +228,7 @@ function AppRoutes() {
               path="giglistings/:slug"
               element={
                 <ErrorBoundary fallback={<div className="h-80">Provider Listing failed</div>}>
-                  <GigListings />{' '}
+                  <GigListings />
                 </ErrorBoundary>
               }
             />

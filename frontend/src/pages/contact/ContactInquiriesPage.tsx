@@ -153,7 +153,12 @@ const ContactInquiriesPage = () => {
       </Card>
 
       {/* Details */}
-
+            <ContactInquiryDetails
+            contact={selectedContact}
+            setContactDeleteId={setContactIdToDelete}
+            setDeleteDialogModal={setIsDeleteDialogOpen}
+            onClose={() => setSelectedContact(null)}
+            />
       <DeleteContactDialog
         open={isDeleteDialogOpen}
         onOpenChange={(open) => {

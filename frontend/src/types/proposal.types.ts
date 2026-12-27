@@ -91,6 +91,7 @@ export interface IProviderProfile {
   name: string;
   avatar: IAvatar;
   createdAt: string;
+  email:string;
   gigs: IGig[];
   stats: IProviderProfileStats;
 }

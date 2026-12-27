@@ -89,7 +89,7 @@ export const reviewApi = baseApi.injectEndpoints({
         params: { page, limit },
       }),
 
-      providesTags: (result, _error, { gigId }) => [
+      providesTags: (_, _error, { gigId }) => [
         { type: 'Review', id: gigId },
         { type: 'Review', id: 'LIST' },
       ],

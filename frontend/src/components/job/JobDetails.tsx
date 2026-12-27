@@ -17,7 +17,7 @@ import {
 import type { IJob } from "@/types/job.types";
 import RichTextDisplay from "../shared/RickTextDisplay";
 
-const { Title, Text, Paragraph } = Typography;
+const { Title, Text } = Typography;
 
 interface JobDetailsProps {
   job: IJob;

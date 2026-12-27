@@ -1,4 +1,4 @@
-import { CheckCircle2, Clock, FileText, RotateCcw, XCircle } from 'lucide-react';
+import { CheckCircle2, Clock, FileText, RotateCcw } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 

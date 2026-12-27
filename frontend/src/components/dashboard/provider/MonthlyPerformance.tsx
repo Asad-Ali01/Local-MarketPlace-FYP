@@ -21,12 +21,6 @@ const formatMonth = (month: string) => {
   });
 };
 
-const formatDate = (date: string) =>
-  new Date(date).toLocaleDateString("en-PK", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  });
 
 function MonthlyPerformance({
   monthlyStats,

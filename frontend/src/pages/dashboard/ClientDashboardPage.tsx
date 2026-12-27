@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { useNavigate } from 'react-router';
 import { Alert, Skeleton } from 'antd';
 import {
@@ -8,10 +8,10 @@ import {
   Wallet,
   Search,
   MessageCircle,
-  Heart,
+
   Package,
   ArrowRight,
-  RefreshCw,
+
 } from 'lucide-react';
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';

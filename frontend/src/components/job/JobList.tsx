@@ -1,7 +1,7 @@
 
 
 import JobCard from './JobCard';
-import type { IJob, IJobWithApplicationStatus } from '@/types/job.types';
+import type {  IJobWithApplicationStatus } from '@/types/job.types';
 
 interface Props {
   jobs: IJobWithApplicationStatus[];

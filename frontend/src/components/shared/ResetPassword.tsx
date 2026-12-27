@@ -6,7 +6,6 @@ import * as Form from '@radix-ui/react-form';
 import { Eye, EyeOff, X } from 'lucide-react';
 import { useState } from 'react';
 import { useForm, type UseFormRegister } from 'react-hook-form';
-import { FieldError } from '../ui/field';
 import { Error } from './Error';
 import { useAppDispatch } from '@/hooks/useAppDispatchSelector';
 import { logoutUser } from '@/features/auth/authSlice';
@@ -25,7 +24,7 @@ export default function ChangePasswordDialog({ open, onOpenChange }: ChangePassw
   });
   const [resetPasswordApi] = useResetPasswordApiMutation();
   const dispatch = useAppDispatch();
-  const submitHandler = async (e: resetPasswordType) => {
+  const submitHandler = async (_e: resetPasswordType) => {
     const values = getValues();
 
     console.log(getValues());

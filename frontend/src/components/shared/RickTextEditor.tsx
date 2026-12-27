@@ -8,7 +8,7 @@ interface Props {
   placeholder?: string;
 }
 
-export default function RichTextEditor({ value, onChange, onBlur, placeholder }: Props) {
+export default function RichTextEditor({ value, onChange, onBlur }: Props) {
   const editor = useEditor({
     extensions: [StarterKit],
     content: value,

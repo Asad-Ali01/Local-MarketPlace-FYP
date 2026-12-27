@@ -10,15 +10,7 @@ import {
   persistReducer,
   persistStore,
 } from 'redux-persist';
-import { authApi } from '@/features/auth/authApi';
-import { adminApi } from '@/features/admin/adminApi';
-import { otpApi } from '@/features/otp/otpApi';
-import { gigApi } from '@/features/gig/gigApi';
-import { homeApi } from '@/features/home/homeApi';
-import { chatApi } from '@/features/chat/chatApi';
 import chatReducer from '@/features/chat/chatSlice';
-import { searchApi } from '@/features/search/searchApi';
-import { jobApi } from '@/features/job/jobApi';
 import { baseApi } from '@/api/baseApi';
 const storage = {
   getItem: (key: string) => {

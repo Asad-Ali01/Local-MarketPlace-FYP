@@ -6,7 +6,6 @@ import { useGetAllCategoriesForHomePageQuery } from '@/features/home/homeApi';
 import { useCreateJob } from '@/hooks/useCreateJob';
 import type { CreateJobFormValues } from '@/schemas/jobSchema';
 
-import type { ServerValidationError } from '@/types/job.types';
 import CreateJob from '@/components/job/CreateJobForm';
 import { getServerValidationErrors } from '@/utils/getServerValidatorErrors';
 

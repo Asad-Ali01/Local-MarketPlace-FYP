@@ -12,14 +12,13 @@ import JobBudgetFields from './JobBudgetFields';
 
 import type {
   ICreateJobRequest,
-  ServerValidationError,
+
   UpdateJobFormProps,
 } from '@/types/job.types';
 
 import useUpdateJob from '@/hooks/useUpdatejob';
 import { updateJobSchema, type UpdateJobFormValues } from '@/schemas/jobSchema';
 import { getServerValidationErrors } from '@/utils/getServerValidatorErrors';
-import useGetAllCategories from '@/hooks/useGetAllCategories';
 import { useAdminGetAllCategoriesQuery } from '@/features/admin/adminApi';
 
 export default function UpdateJobForm({ job, onCancel, onUpdated }: UpdateJobFormProps) {
@@ -27,7 +26,6 @@ export default function UpdateJobForm({ job, onCancel, onUpdated }: UpdateJobFor
 
   const {
     handleSubmit,
-    reset,
     control,
     register,
     setValue,

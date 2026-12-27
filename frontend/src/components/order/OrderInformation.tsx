@@ -3,7 +3,6 @@ import {
   CalendarDays,
   Clock,
   Hash,
-  IndianRupee,
   Package,
 } from "lucide-react";
 

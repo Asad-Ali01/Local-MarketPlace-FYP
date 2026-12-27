@@ -19,7 +19,6 @@ function MessageBubble({
   time,
   avatarUrl,
   senderName,
-  message
 }: MessageBubbleProps) {
   const isReceived = type === 'received';
   const currentUserId = useAppSelector((state) => state.auth.user?._id);

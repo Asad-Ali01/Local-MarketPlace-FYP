@@ -1,6 +1,4 @@
 import {
-  Archive,
-  Download,
   ExternalLink,
   File,
   FileImage,

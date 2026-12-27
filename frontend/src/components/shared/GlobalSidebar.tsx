@@ -23,13 +23,10 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
+
   DropdownMenuTrigger,
 } from '../ui/dropdown-menu';
 import { Modal } from 'antd';
-import DropdownButton from 'antd/es/dropdown/dropdown-button';
 import { useState } from 'react';
 import ChangePasswordDialog from './ResetPassword';
 

@@ -1,7 +1,7 @@
 import { Card, Tag, Tooltip } from 'antd';
 import { BriefcaseBusiness, CalendarDays, Wallet } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import type { IJob, IJobWithApplicationStatus } from '@/types/job.types';
+import type {  IJobWithApplicationStatus } from '@/types/job.types';
 import { useNavigate } from 'react-router';
 import RichTextDisplay from '../shared/RickTextDisplay';
 

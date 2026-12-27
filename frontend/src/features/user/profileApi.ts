@@ -1,7 +1,7 @@
 
 import { baseApi } from "@/api/baseApi";
 import type { IApiResponse } from "@/types/job.types";
-import type { IGetClientProfileResponse, IGetProviderProfileResponse } from "@/types/profile.types";
+import type { IGetClientProfileResponse } from "@/types/profile.types";
 import type { IProviderProfile } from "@/types/proposal.types";
 
 

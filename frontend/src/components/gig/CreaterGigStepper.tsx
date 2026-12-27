@@ -1,4 +1,4 @@
-import { useState, type ReactEventHandler } from 'react';
+import { useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import {
   providerGigSchema,
@@ -6,11 +6,10 @@ import {
   type ProviderGigSchemaType,
 } from '../../schemas/gig';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Field } from '@/components/ui/field';
 import BasicInfoStep from './CreateGigformSteps/BasicInfoStep';
 import CategoryStep from './CreateGigformSteps/CategoryStep';
 import ImagesTakingStep from './CreateGigformSteps/ImagesTakingStep';
-import { ArrowLeft, ArrowRight, Key } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useCreateGigApiMutation } from '@/features/gig/gigApi';
 import ReviewStep from './CreateGigformSteps/ReviewStep';
@@ -18,12 +17,6 @@ import { useNavigate } from 'react-router';
 import PriceAndTagsStep from './CreateGigformSteps/PriceAndTagsStep';
 import { Button } from 'antd';
 
-type StepperProps = {
-  currentStep: number;
-  steps: {
-    title: string;
-  }[];
-};
 
 function CreateGigStepper() {
   const navigate = useNavigate();

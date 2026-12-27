@@ -1,6 +1,6 @@
 
 import { useParams } from "react-router";
-import { Alert, Skeleton, Spin } from "antd";
+import { Alert, Skeleton } from "antd";
 import { useGetSingleProposalQuery } from "@/features/proposal/proposalApi";
 import ProviderProposalDetails from "@/components/proposal/getMyProposals/ProviderProposalDetails";
 

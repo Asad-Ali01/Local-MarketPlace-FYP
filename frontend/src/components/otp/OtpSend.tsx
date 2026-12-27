@@ -1,6 +1,6 @@
 import { useOtpSendApiMutation } from '@/features/otp/otpApi';
 import { Button, Input } from 'antd';
-import React, { useRef, type ReactElement } from 'react';
+import { useRef } from 'react';
 import type { InputRef } from 'antd';
 import { useNavigate } from 'react-router';
 import toast from 'react-hot-toast';

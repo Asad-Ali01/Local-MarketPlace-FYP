@@ -11,10 +11,10 @@ import {
   useUpdateProposalStatusMutation,
 } from '@/features/proposal/proposalApi';
 import type {
-  ClientJobProposalsPageProps,
+
   IGetAllProposalsByJobId,
   IGetProposalByJobId,
-  IJobProposal,
+
   ProposalSortOption,
   ProposalStatusFilter,
 } from '@/types/proposal.types';
@@ -24,7 +24,6 @@ import ClientProposalFilters from '@/components/client/proposalsByJob/ProposalFi
 import ClientProposalCard from '@/components/client/proposalsByJob/ProposalCard';
 import ClientProposalDetailsModal from '@/components/client/proposalsByJob/ProposalDetailsModal';
 import { useGetJobByIdApiQuery } from '@/features/job/jobApi';
-import GigDetailByGigIdForProposalPage from '@/components/proposal/getMyProposals/GigDetailByGigIdForProposalPage';
 
 const ClientJobProposalsPage = () => {
   const navigate = useNavigate();

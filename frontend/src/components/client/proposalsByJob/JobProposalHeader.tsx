@@ -1,8 +1,6 @@
 import { BriefcaseBusiness, Wallet, Users } from 'lucide-react';
 import { Tag, Typography } from 'antd';
-import type { IJobInfo } from '@/types/proposal.types';
 import type { IJob } from '@/types/job.types';
-import Paragraph from 'antd/es/skeleton/Paragraph';
 import RichTextDisplay from '@/components/shared/RickTextDisplay';
 
 interface JobProposalHeaderProps {

@@ -1,6 +1,4 @@
-import { createApi } from '@reduxjs/toolkit/query/react';
 
-import { baseQueryWithReauth } from '@/api/baseQuery';
 
 import type {
   IApiResponse,
@@ -13,9 +11,7 @@ import type {
 import { baseApi } from '@/api/baseApi';
 
 export const jobApi = baseApi.injectEndpoints({
-  // reducerPath: 'jobApi',
-  // baseQuery: baseQueryWithReauth,
-  // tagTypes: ['Job', 'Proposals'],
+
 
   endpoints: (builder) => ({
     createJobApi: builder.mutation<IApiResponse<IJob>, ICreateJobRequest>({
@@ -78,7 +74,7 @@ export const jobApi = baseApi.injectEndpoints({
         url: '/jobs/mine',
         method: 'GET',
       }),
-      providesTags: (result) => [{ type: 'Job', id: 'MY_JOBS' }],
+      providesTags: (_result) => [{ type: 'Job', id: 'MY_JOBS' }],
     }),
   }),
 });

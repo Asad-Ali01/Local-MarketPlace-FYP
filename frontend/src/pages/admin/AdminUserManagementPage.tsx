@@ -1,4 +1,4 @@
-import React from 'react';
+
 import UserManagementComponent from '../../components/admin/UserManagementComponent';
 
 function AdminUserManagementPage() {

@@ -17,14 +17,14 @@ import { useAppDispatch, useAppSelector } from '@/hooks/useAppDispatchSelector';
 import { subscribeToWebSocket } from '@/services/websocket/websocket';
 import { skipToken } from '@reduxjs/toolkit/query';
 import { useEffect, useState } from 'react';
-import {  useLocation, useNavigate, useParams, useSearchParams } from 'react-router';
+import {   useNavigate, useParams, useSearchParams } from 'react-router';
 
 function ChatPage() {
   const { conversationId } = useParams<{
     conversationId?: string;
   }>();
   const [isMobile,setIsMobile] = useState(window.matchMedia("(max-width:768px)").matches);
-  const location = useLocation();
+
 
   const [searchParams] = useSearchParams();
   const providerId = searchParams.get('providerId');

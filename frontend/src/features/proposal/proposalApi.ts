@@ -1,5 +1,5 @@
 import { baseApi } from '@/api/baseApi';
-import { jobApi } from '@/features/job/jobApi';
+
 
 import type { IApiResponse } from '@/types/job.types';
 import type {
@@ -8,7 +8,7 @@ import type {
   IGetAllProposalsByJobId,
   IGetSingleProposal,
   IProposal,
-  IProviderProfile,
+
 } from '@/types/proposal.types';
 
 interface ISubmitProposalArgs {

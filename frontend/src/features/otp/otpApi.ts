@@ -1,5 +1,4 @@
-import { baseQueryWithReauth } from '@/api/baseQuery';
-import { createApi } from '@reduxjs/toolkit/query/react';
+
 import type {
   IOtpPasswordResetRequest,
   IOtpVerifyRequest,

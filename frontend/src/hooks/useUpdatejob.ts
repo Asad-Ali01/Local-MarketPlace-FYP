@@ -1,6 +1,6 @@
 
 import { useUpdateJobApiMutation } from '@/features/job/jobApi';
-import type { ICreateJobRequest, IUpdateJobRequest } from '@/types/job.types';
+import type {  IUpdateJobRequest } from '@/types/job.types';
 
 export default function useUpdateJob() {
   const [updateJobApi, { isLoading, isSuccess, isError, error }] =

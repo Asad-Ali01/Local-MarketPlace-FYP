@@ -1,14 +1,14 @@
 import { baseApi } from '@/api/baseApi';
-import { baseQueryWithReauth } from '@/api/baseQuery';
+
 import type {
-  IConversation,
+
   IConversationContext,
   ICreateConversation,
   IGetAllCoversations,
   IGetMessagesByConversation,
   IMessages,
 } from '@/types/chat.types';
-import { createApi } from '@reduxjs/toolkit/query/react';
+
 
 export const chatApi = baseApi.injectEndpoints({
   // reducerPath: 'chatApi',

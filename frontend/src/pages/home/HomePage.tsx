@@ -1,4 +1,4 @@
-import HeroStats from '@/components/home/HeroStats';
+
 import HomeCategory from '@/components/home/HomeCategory';
 import HomeHeroSection from '@/components/home/HomeHeroSection';
 import HeroSearchSection from '@/components/home/HomeSearchSection';

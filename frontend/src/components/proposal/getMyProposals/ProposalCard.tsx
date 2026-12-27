@@ -1,6 +1,6 @@
 import { Card, Tag, Button, Dropdown, Modal, message } from 'antd';
 import type { MenuProps } from 'antd';
-import { CalendarDays, Clock, Wallet, MoreVertical, Loader, Loader2 } from 'lucide-react';
+import { CalendarDays, Clock, Wallet, MoreVertical } from 'lucide-react';
 import { useState } from 'react';
 import type { IGetAllMyProposal } from '@/types/proposal.types';
 import { useWithdrawProposalMutation } from '@/features/proposal/proposalApi';
