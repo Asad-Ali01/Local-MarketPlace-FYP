@@ -1,3 +1,4 @@
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -9,6 +10,7 @@ import {
 } from '../../schemas/registerSchema';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Button } from '@/components/ui/button';
+import { Link } from 'react-router';
 import { useRegisterUserApiMutation } from '@/features/auth/authApi';
 import toast from 'react-hot-toast';
 import ImageDropzone from '@/components/shared/ImageDropZone';
@@ -22,6 +24,7 @@ function RegisterForm() {
     password: false,
     confirmPassword: false,
   });
+
   const form = useForm<RegisterSchemaInputType, any, RegisterSchemaType>({
     resolver: zodResolver(registerSchema),
     defaultValues: {
@@ -36,10 +39,13 @@ function RegisterForm() {
 
   const [registerUserApi] = useRegisterUserApiMutation();
   const role = form.watch('role');
+
   const handleRegister = async (data: RegisterSchemaType) => {
     const formData = new FormData();
+
     Object.entries(data).forEach(([key, value]) => {
       if (value === undefined || value === null) return;
+
       if (key === 'location') {
         formData.append('location', JSON.stringify(value));
       } else {
@@ -62,17 +68,20 @@ function RegisterForm() {
       <Card className="w-full max-w-2xl shadow-lg">
         {/* Header */}
         <CardHeader>
-          <CardTitle className="text-2xl font-bold text-center">Create Your Account</CardTitle>
+          <CardTitle className="text-2xl font-bold text-center">
+            Create Your Account
+          </CardTitle>
         </CardHeader>
 
         <CardContent>
           <form onSubmit={form.handleSubmit(handleRegister)} className="space-y-6">
-            {/* ROLE SELECTION (FIRST STEP UX) */}
+
+            {/* ROLE SELECTION */}
             <div>
               <Label className="mb-2 block">Register As</Label>
 
               <div className="flex gap-3">
-                {/* CLIENT BUTTON */}
+                {/* CLIENT */}
                 <button
                   type="button"
                   onClick={() => {
@@ -89,7 +98,7 @@ function RegisterForm() {
                   <p className="text-xs opacity-80">Hire Services</p>
                 </button>
 
-                {/* PROVIDER BUTTON */}
+                {/* PROVIDER */}
                 <button
                   type="button"
                   onClick={() => {
@@ -110,7 +119,7 @@ function RegisterForm() {
 
             {/* AVATAR */}
             <div>
-              <div className="flex gap-1 ">
+              <div className="flex gap-1">
                 <Label>Profile Picture</Label>
                 {role === 'provider' && <span className="text-red-500">*</span>}
                 {role === 'client' && <span className="text-sm">(Optional)</span>}
@@ -120,16 +129,23 @@ function RegisterForm() {
                 name="avatar"
                 control={form.control}
                 render={({ field }) => (
-                  <ImageDropzone label="avatar" value={field.value} onChange={field.onChange} />
+                  <ImageDropzone
+                    label="avatar"
+                    value={field.value}
+                    onChange={field.onChange}
+                  />
                 )}
               />
 
               <Error msg={form.formState.errors.avatar?.message} />
             </div>
 
-            {/* IDENTITY (ONLY FOR PROVIDER) */}
+            {/* IDENTITY VERIFICATION */}
             {role === 'provider' && (
-              <IdentityVerificationSection control={form.control} errors={form.formState.errors} />
+              <IdentityVerificationSection
+                control={form.control}
+                errors={form.formState.errors}
+              />
             )}
 
             {/* BASIC INFO */}
@@ -202,7 +218,23 @@ function RegisterForm() {
             </div>
 
             {/* SUBMIT */}
-            <Button className="w-full bg-purple-700 hover:bg-purple-800">Create Account</Button>
+            <div className="space-y-3">
+              <Button className="w-full bg-purple-700 hover:bg-purple-800">
+                Create Account
+              </Button>
+
+              {/* SIGN IN LINK */}
+              <p className="text-center text-sm text-gray-600">
+                Already have an account?{' '}
+                <Link
+                  to="/login"
+                  className="font-semibold text-purple-700 hover:text-purple-800 hover:underline"
+                >
+                  Sign in
+                </Link>
+              </p>
+            </div>
+
           </form>
         </CardContent>
       </Card>

@@ -170,7 +170,7 @@ function Navbar() {
         {
           // {/* Desktop Buttons */}
 
-          isAuthenticated && (
+          !isAuthenticated && (
             <div className="hidden justify-end  gap-3 md:flex">
               <NavLink to="/login" onClick={() => setActiveSection('')}>
                 <Button variant="outline">Sign in</Button>
