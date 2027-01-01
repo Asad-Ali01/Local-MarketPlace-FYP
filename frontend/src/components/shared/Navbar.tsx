@@ -49,7 +49,7 @@ function Navbar() {
 
   useEffect(() => {
     if (!navRef.current) return;
-    console.log('Actiev section: ', activeSection);
+    
     const activeLink = navRef.current.querySelector(
       `[data-section="${activeSection}"]`,
     ) as HTMLElement | null;
@@ -84,7 +84,7 @@ function Navbar() {
   };
   return (
     <header className="w-full border-b bg-white">
-      <div className="grid grid-cols-[1fr_auto_1fr]  items-center px-4 py-3 sm:px-8 lg:px-16">
+      <div className="grid grid-cols-[1fr_auto_1fr]   items-center px-4 py-3 sm:px-8 lg:px-16">
         {/* Logo */}
         <Link to="/" className="text-xl font-bold text-purple-700">
           HunarHub
@@ -101,70 +101,70 @@ function Navbar() {
               }}
             />
           )}
-  {
-    isAuthenticated ? 
-    <Link
-            to={dashboard}
-            data-section={dashboard}
-            onClick={() => handleSectionClick('/')}
-            className={
-              activeSection === ''
-                ? 'font-semibold text-purple-700'
-                : 'text-gray-600 hover:text-purple-700'
-            }
-          >
-            Dashboard
-          </Link>
-          :
-          <>
-           <Link
-            to="/"
-            data-section="/"
-            onClick={() => handleSectionClick('/')}
-            className={
-              activeSection === '/'
-              ? 'font-semibold text-purple-700'
-              : 'text-gray-600 hover:text-purple-700'
-            }
-            >
-            Home
-          </Link>
+          {
+            isAuthenticated ?
+              <Link
+                to={dashboard}
+                data-section={dashboard}
+                onClick={() => handleSectionClick('/')}
+                className={
+                  activeSection === ''
+                    ? 'font-semibold text-purple-700'
+                    : 'text-gray-600 hover:text-purple-700'
+                }
+              >
+                Dashboard
+              </Link>
+              :
+              <>
+                <Link
+                  to="/"
+                  data-section="/"
+                  onClick={() => handleSectionClick('/')}
+                  className={
+                    activeSection === '/#home'
+                      ? 'font-semibold text-purple-700'
+                      : 'text-gray-600 hover:text-purple-700'
+                  }
+                >
+                  Home
+                </Link>
 
-          {/* Services */}
-          <Link
-            to="/#services"
-            data-section="services"
-            
-            onClick={() => handleSectionClick('services')}
-            className={`${activeSection === 'services' ? 'font-semibold text-purple-700' : 'text-gray-600 transition-colors hover:text-purple-700'} `}
-            >
-            Services
-          </Link>
-          {/* About is an anchor */}
-          <Link
-            to="/#about-us"
-            data-section="about-us"
-            
-            onClick={() => handleSectionClick('about-us')}
-            className={`${activeSection === 'about-us' ? 'font-semibold text-purple-700' : 'text-gray-600 transition-colors hover:text-purple-700'} `}
-            >
-            About
-          </Link>
+                {/* Services */}
+                <Link
+                  to="/#services"
+                  data-section="services"
 
-           {/* Contact is an anchor */}
-          <Link
-            to="/#contact-us"
-            data-section="contact-us"
-            
-            onClick={() => handleSectionClick('contact-us')}
-            className={`${activeSection === 'contact-us' ? 'font-semibold text-purple-700' : 'text-gray-600 transition-colors hover:text-purple-700'} `}
-            >
-            Contact Us
-          </Link>
-            </>
+                  onClick={() => handleSectionClick('services')}
+                  className={`${activeSection === 'services' ? 'font-semibold text-purple-700' : 'text-gray-600 transition-colors hover:text-purple-700'} `}
+                >
+                  Services
+                </Link>
+                {/* About is an anchor */}
+                <Link
+                  to="/#about-us"
+                  data-section="about-us"
 
-  }
-         
+                  onClick={() => handleSectionClick('about-us')}
+                  className={`${activeSection === 'about-us' ? 'font-semibold text-purple-700' : 'text-gray-600 transition-colors hover:text-purple-700'} `}
+                >
+                  About
+                </Link>
+
+                {/* Contact is an anchor */}
+                <Link
+                  to="/#contact-us"
+                  data-section="contact-us"
+
+                  onClick={() => handleSectionClick('contact-us')}
+                  className={`${activeSection === 'contact-us' ? 'font-semibold text-purple-700' : 'text-gray-600 transition-colors hover:text-purple-700'} `}
+                >
+                  Contact Us
+                </Link>
+              </>
+
+          }
+
         </nav>
 
         {
@@ -184,9 +184,9 @@ function Navbar() {
         }
 
         {/* Mobile Menu */}
-        <div className="md:hidden">
+        <div className="md:hidden col-start-3 justify-self-end">
           <Sheet>
-            <SheetTrigger className="text-2xl">☰</SheetTrigger>
+            <SheetTrigger className="text-2xl text-">☰</SheetTrigger>
 
             <SheetContent side="left" className="w-70 bg-white">
               <SheetHeader>
